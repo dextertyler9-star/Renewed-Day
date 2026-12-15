@@ -537,9 +537,9 @@
   .sr-stat { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-dim); }
   .sr-stat-dim { color:var(--text-dim); }
   .sr-ref { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:14px; }
-  .sr-verse { font-size:18px; line-height:1.9; color:var(--text); }
+  .sr-verse { font-size:18px; line-height:1.9; color:var(--text); contain:layout style; }
   .sr-word { }
-  .sr-blank { display:inline-block; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 1px; vertical-align:baseline; min-width:48px; }
+  .sr-blank { display:inline-block; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 1px; vertical-align:baseline; min-width:48px; contain:layout style; overflow:hidden; }
   .sr-blank:focus { outline:none; border-bottom-color:var(--gold); background:rgba(201,168,76,0.12); }
   .sr-blank.sr-ok { color:#7abf8a; border-bottom-color:#7abf8a; }
   .sr-blank.sr-bad { color:#bf6a6a; border-bottom-color:#bf6a6a; }
@@ -662,7 +662,7 @@
       <div class="header-date-col">
         <div class="date-label" id="dateLabel"></div>
         <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
-          <div class="build-version">v0.23</div>
+          <div class="build-version">v0.25</div>
           <button class="header-menu-btn" id="headerMenuBtn" onclick="toggleHeaderMenu()" aria-label="Menu">&#9776;</button>
         </div>
       </div>
@@ -2054,8 +2054,10 @@ function srVerseText(ref){
   let parts = [];
   for(let n = vs; n <= ve; n++){ if(d[n]) parts.push(d[n]); }
   let text = parts.join(' ');
-  // strip {superscriptions} and [editorial] brackets, collapse whitespace
-  text = text.replace(/\{[^}]*\}/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+  // {superscriptions} are Psalm headings, not verse words -> remove whole thing.
+  // [editorial] brackets and *emphasis* stars wrap REAL words (e.g. Darby's "the [faith]
+  // of the Son") -> drop only the markup characters, keep the word. Then collapse whitespace.
+  text = text.replace(/\{[^}]*\}/g, ' ').replace(/[\[\]*]/g, '').replace(/\s+/g, ' ').trim();
   return text;
 }
 function srRefLabel(ref){
