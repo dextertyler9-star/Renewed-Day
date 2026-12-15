@@ -96,11 +96,13 @@
   .rank-row { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px; gap:10px; }
   .rank-labels { flex:1; }
   .race-eyebrow { font-size:14px; color:var(--gold-dim); text-transform:uppercase; letter-spacing:0.18em; margin-bottom:4px; font-family:'Oswald',sans-serif; font-weight:600; line-height:1; }
-  .rank-name { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--gold); letter-spacing:0.06em; text-transform:uppercase; line-height:1; margin-bottom:3px; cursor:pointer; animation:rank-glow-pulse 4s ease-in-out infinite; }
-  @keyframes rank-glow-pulse {
-    0%, 100% { text-shadow: 0 0 var(--g1s,6px) rgba(201,168,76,var(--g1a,0.15)), 0 0 var(--g2s,14px) rgba(201,168,76,var(--g2a,0.07)); }
-    50% { text-shadow: 0 0 var(--g1sh,10px) rgba(201,168,76,var(--g1ah,0.3)), 0 0 var(--g2sh,24px) rgba(201,168,76,var(--g2ah,0.15)), 0 0 var(--g3sh,40px) rgba(201,168,76,var(--g3ah,0.06)); }
-  }
+  /* Pulsing glow, composited. The element keeps a STATIC resting glow; a layered ::after copy
+     (transparent text, so only its shadow shows) carries the peak glow and pulses via opacity.
+     Opacity animates on the GPU, so this costs no style-recalc or layout per frame -- unlike an
+     animated text-shadow, which forced a full-page layout ~60x/sec in this engine. */
+  @keyframes glow-opacity { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .rank-name { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--gold); letter-spacing:0.06em; text-transform:uppercase; line-height:1; margin-bottom:3px; cursor:pointer; position:relative; text-shadow: 0 0 var(--g1s,6px) rgba(201,168,76,var(--g1a,0.15)), 0 0 var(--g2s,14px) rgba(201,168,76,var(--g2a,0.07)); }
+  .rank-name::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 var(--g1sh,10px) rgba(201,168,76,var(--g1ah,0.3)), 0 0 var(--g2sh,24px) rgba(201,168,76,var(--g2ah,0.15)), 0 0 var(--g3sh,40px) rgba(201,168,76,var(--g3ah,0.06)); opacity:0; animation: glow-opacity 4s ease-in-out infinite; }
   .rank-badge.akrasia { border-color:#a83232; color:#e05a5a; box-shadow:0 0 10px rgba(200,50,50,0.55), inset 0 0 6px rgba(200,50,50,0.3); animation:akrasia-pulse 2.2s ease-in-out infinite; }
   @keyframes akrasia-pulse { 0%,100%{ box-shadow:0 0 8px rgba(200,50,50,0.45), inset 0 0 5px rgba(200,50,50,0.25);} 50%{ box-shadow:0 0 16px rgba(220,70,70,0.75), inset 0 0 9px rgba(220,70,70,0.4);} }
   .rank-badge { width:42px; height:42px; border-radius:50%; border:2px solid var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:20px; background:var(--card2); flex-shrink:0; color:var(--gold); line-height:1; align-self:flex-start; margin-top:0; }
@@ -344,11 +346,11 @@
   .habit-item.rite-task.done .habit-check { background:var(--gold); border-color:var(--gold); color:#0D0D0D; }
 
   /* ── GLOWING HEADER ── */
-  @keyframes logo-pulse {
-    0%, 100% { text-shadow: 0 0 var(--lg1s,8px) rgba(201,168,76,var(--lg1a,0.25)), 0 0 var(--lg2s,20px) rgba(201,168,76,var(--lg2a,0.12)); }
-    50% { text-shadow: 0 0 var(--lg1sh,14px) rgba(201,168,76,var(--lg1ah,0.55)), 0 0 var(--lg2sh,36px) rgba(201,168,76,var(--lg2ah,0.28)), 0 0 var(--lg3sh,60px) rgba(201,168,76,var(--lg3ah,0.12)); }
-  }
-  .logo { animation: logo-pulse 4s ease-in-out infinite; }
+  .logo { position:relative; text-shadow: 0 0 var(--lg1s,8px) rgba(201,168,76,var(--lg1a,0.25)), 0 0 var(--lg2s,20px) rgba(201,168,76,var(--lg2a,0.12)); }
+  .logo::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 var(--lg1sh,14px) rgba(201,168,76,var(--lg1ah,0.55)), 0 0 var(--lg2sh,36px) rgba(201,168,76,var(--lg2ah,0.28)), 0 0 var(--lg3sh,60px) rgba(201,168,76,var(--lg3ah,0.12)); opacity:0; animation: glow-opacity 4s ease-in-out infinite; }
+  /* The glow pulses are composited now, so they no longer need pausing for performance; while a
+     Scripture Recall session covers these, pause them anyway so no offscreen work runs. */
+  body.sr-playing .logo::after, body.sr-playing .rank-name::after { animation-play-state: paused !important; }
 
   /* ── RACE SELECTION SCREEN ── */
   .race-select-screen { display:none; position:fixed; inset:0; background:#080808; z-index:430; flex-direction:column; align-items:center; padding:48px 24px 40px; text-align:center; overflow-y:auto; }
@@ -440,7 +442,8 @@
 
   .title-screen { display:none; position:fixed; inset:0; background:#070709; z-index:460; flex-direction:column; align-items:center; justify-content:center; padding:48px 32px; text-align:center; }
   .title-screen.open { display:flex; animation:fade-in 0.5s ease forwards; }
-  .ts-icon { font-size:64px; color:var(--gold); margin-bottom:20px; animation:logo-pulse 3s ease-in-out infinite; }
+  .ts-icon { font-size:64px; color:var(--gold); margin-bottom:20px; position:relative; text-shadow: 0 0 8px rgba(201,168,76,0.25), 0 0 20px rgba(201,168,76,0.12); }
+  .ts-icon::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 14px rgba(201,168,76,0.55), 0 0 36px rgba(201,168,76,0.28), 0 0 60px rgba(201,168,76,0.12); opacity:0; animation: glow-opacity 3s ease-in-out infinite; }
   .ts-eyebrow { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:10px; }
   .ts-name { font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
   .ts-source { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:18px; }
@@ -658,11 +661,11 @@
   <!-- HEADER -->
   <div class="header">
     <div class="header-top">
-      <div><div class="logo">Renewed Day</div><div class="logo-sub">The Imago Protocol</div></div>
+      <div><div class="logo" data-text="Renewed Day">Renewed Day</div><div class="logo-sub">The Imago Protocol</div></div>
       <div class="header-date-col">
         <div class="date-label" id="dateLabel"></div>
         <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
-          <div class="build-version">v0.25</div>
+          <div class="build-version">v0.27</div>
           <button class="header-menu-btn" id="headerMenuBtn" onclick="toggleHeaderMenu()" aria-label="Menu">&#9776;</button>
         </div>
       </div>
@@ -764,7 +767,7 @@
       <div class="rank-row">
         <div class="rank-labels">
           <div class="race-eyebrow" id="raceEyebrow">Class I — Apprentice</div>
-          <div class="rank-name" id="rankName" onclick="showInscriptionSplash()">Unformed</div>
+          <div class="rank-name" id="rankName" data-text="Unformed" onclick="showInscriptionSplash()">Unformed</div>
           <div id="activeTitleBadge" class="active-title-badge" onclick="toggleTitleDropdown()" style="display:none;"></div>
           <div class="title-dropdown" id="titleDropdown"></div>
         </div>
@@ -912,7 +915,7 @@
   <!-- TAB: REWARDS -->
   <!-- ACTIVE LIMITED TITLE OVERLAY -->
   <div class="title-screen" id="titleScreen">
-    <div class="ts-icon" id="tsIcon">❖</div>
+    <div class="ts-icon" id="tsIcon" data-text="❖">❖</div>
     <div class="ts-eyebrow">Limited Title</div>
     <div class="ts-name" id="tsName">Attentive</div>
     <div class="ts-source" id="tsSource">We Who Remember</div>
@@ -2533,7 +2536,9 @@ function render(){
     lg.style.setProperty('--lg3sh', Math.round(60+classP*50)+'px');
     lg.style.setProperty('--lg3ah', (0.12+classP*0.25).toFixed(2));
   }
-  document.getElementById('rankName').textContent=rank.rankName;
+  const _rnEl=document.getElementById('rankName');
+  _rnEl.textContent=rank.rankName;
+  _rnEl.setAttribute('data-text', rank.rankName);  // keep the glow-layer copy (::after) in sync
   const _ltIcon=getActiveLimitedTitleIcon();
   const _badge=document.getElementById('rankBadge');
   if(_ltIcon){
@@ -5722,6 +5727,10 @@ function srAlreadyPlayedToday(){
 
 function srStartSession(mode){
   document.getElementById('srOverlay').classList.add('open');
+  // The rank-name and logo run infinite text-shadow glow animations that force a full-page
+  // layout every frame (~60/sec) in this engine. They sit behind this opaque overlay, so pause
+  // them while playing — it removes the background layout churn that made typing feel laggy.
+  document.body.classList.add('sr-playing');
   // The verse text comes from darby.js, loaded as a sibling file. If it isn't present
   // (e.g. the HTML opened on its own, or a failed deploy), say so instead of going blank.
   if(!window.DARBY_BIBLE || !window.DARBY_BIBLE.length){
@@ -5903,6 +5912,7 @@ function srEndDailyRun(){
 
 function srClose(){
   document.getElementById('srOverlay').classList.remove('open');
+  document.body.classList.remove('sr-playing');
   srSession = null;
   render();
 }
