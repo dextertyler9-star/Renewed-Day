@@ -96,11 +96,13 @@
   .rank-row { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px; gap:10px; }
   .rank-labels { flex:1; }
   .race-eyebrow { font-size:14px; color:var(--gold-dim); text-transform:uppercase; letter-spacing:0.18em; margin-bottom:4px; font-family:'Oswald',sans-serif; font-weight:600; line-height:1; }
-  .rank-name { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--gold); letter-spacing:0.06em; text-transform:uppercase; line-height:1; margin-bottom:3px; cursor:pointer; animation:rank-glow-pulse 4s ease-in-out infinite; }
-  @keyframes rank-glow-pulse {
-    0%, 100% { text-shadow: 0 0 var(--g1s,6px) rgba(201,168,76,var(--g1a,0.15)), 0 0 var(--g2s,14px) rgba(201,168,76,var(--g2a,0.07)); }
-    50% { text-shadow: 0 0 var(--g1sh,10px) rgba(201,168,76,var(--g1ah,0.3)), 0 0 var(--g2sh,24px) rgba(201,168,76,var(--g2ah,0.15)), 0 0 var(--g3sh,40px) rgba(201,168,76,var(--g3ah,0.06)); }
-  }
+  /* Pulsing glow, composited. The element keeps a STATIC resting glow; a layered ::after copy
+     (transparent text, so only its shadow shows) carries the peak glow and pulses via opacity.
+     Opacity animates on the GPU, so this costs no style-recalc or layout per frame -- unlike an
+     animated text-shadow, which forced a full-page layout ~60x/sec in this engine. */
+  @keyframes glow-opacity { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .rank-name { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:var(--gold); letter-spacing:0.06em; text-transform:uppercase; line-height:1; margin-bottom:3px; cursor:pointer; position:relative; text-shadow: 0 0 var(--g1s,6px) rgba(201,168,76,var(--g1a,0.15)), 0 0 var(--g2s,14px) rgba(201,168,76,var(--g2a,0.07)); }
+  .rank-name::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 var(--g1sh,10px) rgba(201,168,76,var(--g1ah,0.3)), 0 0 var(--g2sh,24px) rgba(201,168,76,var(--g2ah,0.15)), 0 0 var(--g3sh,40px) rgba(201,168,76,var(--g3ah,0.06)); opacity:0; animation: glow-opacity 4s ease-in-out infinite; }
   .rank-badge.akrasia { border-color:#a83232; color:#e05a5a; box-shadow:0 0 10px rgba(200,50,50,0.55), inset 0 0 6px rgba(200,50,50,0.3); animation:akrasia-pulse 2.2s ease-in-out infinite; }
   @keyframes akrasia-pulse { 0%,100%{ box-shadow:0 0 8px rgba(200,50,50,0.45), inset 0 0 5px rgba(200,50,50,0.25);} 50%{ box-shadow:0 0 16px rgba(220,70,70,0.75), inset 0 0 9px rgba(220,70,70,0.4);} }
   .rank-badge { width:42px; height:42px; border-radius:50%; border:2px solid var(--gold-dim); display:flex; align-items:center; justify-content:center; font-size:20px; background:var(--card2); flex-shrink:0; color:var(--gold); line-height:1; align-self:flex-start; margin-top:0; }
@@ -344,11 +346,11 @@
   .habit-item.rite-task.done .habit-check { background:var(--gold); border-color:var(--gold); color:#0D0D0D; }
 
   /* ── GLOWING HEADER ── */
-  @keyframes logo-pulse {
-    0%, 100% { text-shadow: 0 0 var(--lg1s,8px) rgba(201,168,76,var(--lg1a,0.25)), 0 0 var(--lg2s,20px) rgba(201,168,76,var(--lg2a,0.12)); }
-    50% { text-shadow: 0 0 var(--lg1sh,14px) rgba(201,168,76,var(--lg1ah,0.55)), 0 0 var(--lg2sh,36px) rgba(201,168,76,var(--lg2ah,0.28)), 0 0 var(--lg3sh,60px) rgba(201,168,76,var(--lg3ah,0.12)); }
-  }
-  .logo { animation: logo-pulse 4s ease-in-out infinite; }
+  .logo { position:relative; text-shadow: 0 0 var(--lg1s,8px) rgba(201,168,76,var(--lg1a,0.25)), 0 0 var(--lg2s,20px) rgba(201,168,76,var(--lg2a,0.12)); }
+  .logo::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 var(--lg1sh,14px) rgba(201,168,76,var(--lg1ah,0.55)), 0 0 var(--lg2sh,36px) rgba(201,168,76,var(--lg2ah,0.28)), 0 0 var(--lg3sh,60px) rgba(201,168,76,var(--lg3ah,0.12)); opacity:0; animation: glow-opacity 4s ease-in-out infinite; }
+  /* The glow pulses are composited now, so they no longer need pausing for performance; while a
+     Scripture Recall session covers these, pause them anyway so no offscreen work runs. */
+  body.sr-playing .logo::after, body.sr-playing .rank-name::after { animation-play-state: paused !important; }
 
   /* ── RACE SELECTION SCREEN ── */
   .race-select-screen { display:none; position:fixed; inset:0; background:#080808; z-index:430; flex-direction:column; align-items:center; padding:48px 24px 40px; text-align:center; overflow-y:auto; }
@@ -440,7 +442,8 @@
 
   .title-screen { display:none; position:fixed; inset:0; background:#070709; z-index:460; flex-direction:column; align-items:center; justify-content:center; padding:48px 32px; text-align:center; }
   .title-screen.open { display:flex; animation:fade-in 0.5s ease forwards; }
-  .ts-icon { font-size:64px; color:var(--gold); margin-bottom:20px; animation:logo-pulse 3s ease-in-out infinite; }
+  .ts-icon { font-size:64px; color:var(--gold); margin-bottom:20px; position:relative; text-shadow: 0 0 8px rgba(201,168,76,0.25), 0 0 20px rgba(201,168,76,0.12); }
+  .ts-icon::after { content:attr(data-text); position:absolute; left:0; right:0; top:0; color:transparent; pointer-events:none; text-shadow: 0 0 14px rgba(201,168,76,0.55), 0 0 36px rgba(201,168,76,0.28), 0 0 60px rgba(201,168,76,0.12); opacity:0; animation: glow-opacity 3s ease-in-out infinite; }
   .ts-eyebrow { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:10px; }
   .ts-name { font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
   .ts-source { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:18px; }
@@ -518,6 +521,42 @@
   .forge-week-complete-btn:hover { background:rgba(201,168,76,0.16); }
 
   /* ── BIBLE READER ── */
+
+  /* ── SCRIPTURE RECALL ── */
+  .sr-card { background:var(--card2,#15130f); border:1px solid var(--gold-dim); border-radius:12px; padding:16px 18px; margin:14px 20px 0; }
+  .sr-card-eyebrow { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .sr-card-sub { font-size:13px; color:var(--text-dim); line-height:1.5; margin-bottom:12px; }
+  .sr-card-done { font-size:13px; color:var(--text-dim); line-height:1.5; }
+  .sr-card-btn { width:100%; font-family:'Oswald',sans-serif; font-size:14px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.08); padding:12px; border-radius:9px; cursor:pointer; }
+  .sr-card-btn:hover { background:rgba(201,168,76,0.16); }
+  .sr-overlay { display:none; position:fixed; inset:0; background:#0a0a0c; z-index:1000; flex-direction:column; isolation:isolate; }
+  .sr-overlay.open { display:flex; }
+  .sr-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+  .sr-header-title { font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); }
+  .sr-close-btn { background:none; border:none; color:var(--text-dim); font-size:18px; cursor:pointer; padding:4px 8px; }
+  .sr-scroll { flex:1; overflow-y:auto; }
+  .sr-inner { max-width:600px; margin:0 auto; padding:24px 20px 60px; }
+  .sr-status { display:flex; gap:14px; margin-bottom:18px; }
+  .sr-stat { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-dim); }
+  .sr-stat-dim { color:var(--text-dim); }
+  .sr-ref { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:14px; }
+  .sr-verse { font-size:18px; line-height:1.9; color:var(--text); contain:layout style; }
+  .sr-word { }
+  .sr-blank { display:inline-block; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 1px; vertical-align:baseline; min-width:48px; contain:layout style; overflow:hidden; }
+  .sr-blank:focus { outline:none; border-bottom-color:var(--gold); background:rgba(201,168,76,0.12); }
+  .sr-blank.sr-ok { color:#7abf8a; border-bottom-color:#7abf8a; }
+  .sr-blank.sr-bad { color:#bf6a6a; border-bottom-color:#bf6a6a; }
+  .sr-feedback { min-height:22px; font-size:14px; margin:18px 0; }
+  .sr-fb-ok { color:#7abf8a; }
+  .sr-fb-bad { color:#bf6a6a; }
+  .sr-submit { width:100%; font-family:'Oswald',sans-serif; font-size:15px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.1); padding:14px; border-radius:9px; cursor:pointer; margin-top:6px; }
+  .sr-submit:hover { background:rgba(201,168,76,0.18); }
+  .sr-end { text-align:center; padding:40px 0; }
+  .sr-end-eyebrow { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim); margin-bottom:16px; }
+  .sr-end-count { font-family:'Oswald',sans-serif; font-size:64px; font-weight:700; color:var(--gold); line-height:1; }
+  .sr-end-label { font-size:14px; color:var(--text-dim); margin-top:6px; }
+  .sr-end-xp { font-family:'Oswald',sans-serif; font-size:22px; color:var(--gold); margin:22px 0 28px; }
+
   .bible-overlay { display:none; position:fixed; inset:0; background:#0a0a0c; z-index:1000; flex-direction:column; isolation:isolate; }
   .bible-overlay.open { display:flex; }
   .bible-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px 12px; border-bottom:1px solid var(--border); flex-shrink:0; background:#0a0a0c; }
@@ -622,11 +661,11 @@
   <!-- HEADER -->
   <div class="header">
     <div class="header-top">
-      <div><div class="logo">Renewed Day</div><div class="logo-sub">The Imago Protocol</div></div>
+      <div><div class="logo" data-text="Renewed Day">Renewed Day</div><div class="logo-sub">The Imago Protocol</div></div>
       <div class="header-date-col">
         <div class="date-label" id="dateLabel"></div>
         <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
-          <div class="build-version">v0.22</div>
+          <div class="build-version">v0.24</div>
           <button class="header-menu-btn" id="headerMenuBtn" onclick="toggleHeaderMenu()" aria-label="Menu">&#9776;</button>
         </div>
       </div>
@@ -637,6 +676,7 @@
   <div class="header-menu-panel" id="headerMenuPanel">
     <div class="hmp-row" style="flex-direction:column;align-items:stretch;gap:8px;">
       <button class="hmp-action" onclick="openGuide()">Guide &amp; The Seven Disciplines</button>
+      <button class="hmp-action" onclick="srOpenPractice()">Scripture Recall — Practice</button>
     </div>
     <div class="hmp-divider"></div>
     <!-- ACCOUNT / CLOUD -->
@@ -727,7 +767,7 @@
       <div class="rank-row">
         <div class="rank-labels">
           <div class="race-eyebrow" id="raceEyebrow">Class I — Apprentice</div>
-          <div class="rank-name" id="rankName" onclick="showInscriptionSplash()">Unformed</div>
+          <div class="rank-name" id="rankName" data-text="Unformed" onclick="showInscriptionSplash()">Unformed</div>
           <div id="activeTitleBadge" class="active-title-badge" onclick="toggleTitleDropdown()" style="display:none;"></div>
           <div class="title-dropdown" id="titleDropdown"></div>
         </div>
@@ -762,6 +802,11 @@
     <div id="xpMultBanner" class="xp-mult-banner" style="display:none;">
       <div class="xp-mult-label">XP Multiplier Active</div>
       <div class="xp-mult-val" id="xpMultVal">2×</div>
+    </div>
+
+    <!-- SCRIPTURE RECALL daily card -->
+    <div id="scriptureCardBlock">
+      <div class="sr-card" id="scriptureCard"></div>
     </div>
 
     <!-- GRACE PANEL — the one and only Grace UI, shown in place of everything below when active -->
@@ -870,7 +915,7 @@
   <!-- TAB: REWARDS -->
   <!-- ACTIVE LIMITED TITLE OVERLAY -->
   <div class="title-screen" id="titleScreen">
-    <div class="ts-icon" id="tsIcon">❖</div>
+    <div class="ts-icon" id="tsIcon" data-text="❖">❖</div>
     <div class="ts-eyebrow">Limited Title</div>
     <div class="ts-name" id="tsName">Attentive</div>
     <div class="ts-source" id="tsSource">We Who Remember</div>
@@ -891,15 +936,6 @@
     </div>
   </div>
 
-  <div class="title-screen" id="samScreen">
-    <div class="ts-eyebrow">A Question</div>
-    <div class="ts-name" style="font-size:24px;">Are you Sam?</div>
-    <div class="ts-why" style="margin-top:16px;max-width:340px;">An iPhone reinstall wiped one tester's progress. If that was you, Sam, this restores your rank and calling.</div>
-    <div style="display:flex;gap:10px;margin-top:24px;">
-      <button class="ts-btn" onclick="samRestore()">Yes, I'm Sam</button>
-      <button class="ts-btn" style="border:none;color:var(--text-dim);" onclick="samDismiss()">No</button>
-    </div>
-  </div>
 
   <!-- BIBLE READER OVERLAY -->
   <audio id="ambientAudio" src="ambient.mp3" preload="none"></audio>
@@ -913,6 +949,15 @@
     <div class="bible-footer">
       <button class="bible-complete-btn" id="bibleCompleteBtn" onclick="completeBibleReading()">Mark Completed Today</button>
     </div>
+  </div>
+
+  <!-- SCRIPTURE RECALL OVERLAY -->
+  <div class="sr-overlay" id="srOverlay">
+    <div class="sr-header">
+      <div class="sr-header-title">Scripture Recall</div>
+      <button class="sr-close-btn" onclick="srClose()">✕</button>
+    </div>
+    <div class="sr-scroll"><div class="sr-inner" id="srBody"></div></div>
   </div>
 
   <!-- THE RECORD -->
@@ -1712,8 +1757,336 @@ const DEFAULT_STATE = {
   playerRace:null, raceTier:0, raceLockedIn:false, pendingRaceSelect:false,
   yesterdayFullCompletion:false, dataUpdatedAt:0,
   grace:{active:false, startedDate:null},
+  scripture:{lastPlayedDate:null, bestStreak:0, pool2Unlocked:false, practiceStreak:0},
 };
 let state = {...DEFAULT_STATE};
+
+// ══════════════════════════════════════════════════════════════
+// SCRIPTURE RECALL — fill-in-the-blank minigame (daily run + practice)
+// ══════════════════════════════════════════════════════════════
+const VERSE_POOL_1=[
+  ["Genesis",1,1,1],
+  ["Genesis",1,27,27],
+  ["Genesis",50,20,20],
+  ["Exodus",14,14,14],
+  ["Numbers",6,24,26],
+  ["Deuteronomy",6,5,5],
+  ["Deuteronomy",31,6,6],
+  ["Joshua",1,9,9],
+  ["Joshua",24,15,15],
+  ["1 Samuel",16,7,7],
+  ["2 Chronicles",7,14,14],
+  ["Nehemiah",8,10,10],
+  ["Job",19,25,25],
+  ["Psalms",1,1,2],
+  ["Psalms",19,14,14],
+  ["Psalms",23,1,1],
+  ["Psalms",23,4,4],
+  ["Psalms",27,1,1],
+  ["Psalms",34,8,8],
+  ["Psalms",34,18,18],
+  ["Psalms",37,4,4],
+  ["Psalms",46,1,1],
+  ["Psalms",46,10,10],
+  ["Psalms",51,10,10],
+  ["Psalms",91,1,2],
+  ["Psalms",103,12,12],
+  ["Psalms",118,24,24],
+  ["Psalms",119,11,11],
+  ["Psalms",119,105,105],
+  ["Psalms",121,1,2],
+  ["Psalms",139,14,14],
+  ["Proverbs",3,5,6],
+  ["Proverbs",4,23,23],
+  ["Proverbs",16,3,3],
+  ["Proverbs",18,10,10],
+  ["Proverbs",27,17,17],
+  ["Ecclesiastes",3,1,1],
+  ["Isaiah",9,6,6],
+  ["Isaiah",26,3,3],
+  ["Isaiah",40,31,31],
+  ["Isaiah",41,10,10],
+  ["Isaiah",53,5,5],
+  ["Isaiah",55,8,9],
+  ["Jeremiah",29,11,11],
+  ["Lamentations",3,22,23],
+  ["Ezekiel",36,26,26],
+  ["Micah",6,8,8],
+  ["Zephaniah",3,17,17],
+  ["Matthew",5,16,16],
+  ["Matthew",6,33,33],
+  ["Matthew",7,7,7],
+  ["Matthew",11,28,28],
+  ["Matthew",22,37,39],
+  ["Matthew",28,19,20],
+  ["Mark",10,45,45],
+  ["Luke",6,31,31],
+  ["Luke",9,23,23],
+  ["John",1,1,1],
+  ["John",1,14,14],
+  ["John",3,16,16],
+  ["John",8,32,32],
+  ["John",10,10,10],
+  ["John",11,25,25],
+  ["John",13,34,35],
+  ["John",14,6,6],
+  ["John",14,27,27],
+  ["John",15,5,5],
+  ["John",15,13,13],
+  ["John",16,33,33],
+  ["Acts",1,8,8],
+  ["Romans",3,23,23],
+  ["Romans",5,8,8],
+  ["Romans",6,23,23],
+  ["Romans",8,1,1],
+  ["Romans",8,28,28],
+  ["Romans",8,38,39],
+  ["Romans",10,9,9],
+  ["Romans",12,1,1],
+  ["Romans",12,2,2],
+  ["1 Corinthians",10,13,13],
+  ["1 Corinthians",13,4,7],
+  ["2 Corinthians",5,17,17],
+  ["2 Corinthians",12,9,9],
+  ["Galatians",2,20,20],
+  ["Galatians",5,22,23],
+  ["Ephesians",2,8,9],
+  ["Ephesians",6,11,11],
+  ["Philippians",4,6,7],
+  ["Philippians",4,13,13],
+  ["Colossians",3,23,23],
+  ["2 Timothy",1,7,7],
+  ["2 Timothy",3,16,16],
+  ["Hebrews",4,12,12],
+  ["Hebrews",11,1,1],
+  ["Hebrews",12,1,2],
+  ["James",1,2,3],
+  ["1 Peter",5,7,7],
+  ["1 John",1,9,9],
+  ["1 John",4,19,19],
+  ["Revelation",21,4,4]
+];
+
+const VERSE_POOL_2_EXTRA=[
+  ["Genesis",16,13,13],
+  ["Genesis",28,16,16],
+  ["Genesis",32,26,26],
+  ["Exodus",31,3,3],
+  ["Exodus",33,14,14],
+  ["Leviticus",19,32,32],
+  ["Leviticus",26,12,12],
+  ["Numbers",14,18,18],
+  ["Numbers",23,19,19],
+  ["Deuteronomy",8,3,3],
+  ["Deuteronomy",29,29,29],
+  ["Deuteronomy",32,4,4],
+  ["Deuteronomy",33,27,27],
+  ["Joshua",21,45,45],
+  ["Judges",6,12,12],
+  ["Ruth",2,12,12],
+  ["1 Samuel",2,2,2],
+  ["1 Samuel",12,24,24],
+  ["1 Samuel",15,22,22],
+  ["2 Samuel",22,31,31],
+  ["2 Samuel",24,24,24],
+  ["1 Kings",8,27,27],
+  ["1 Kings",19,12,12],
+  ["2 Kings",6,16,16],
+  ["1 Chronicles",28,20,20],
+  ["1 Chronicles",29,14,14],
+  ["2 Chronicles",16,9,9],
+  ["2 Chronicles",20,12,12],
+  ["Ezra",7,10,10],
+  ["Nehemiah",4,14,14],
+  ["Job",13,15,15],
+  ["Job",23,10,10],
+  ["Job",42,5,5],
+  ["Psalms",16,11,11],
+  ["Psalms",30,5,5],
+  ["Psalms",56,8,8],
+  ["Psalms",62,5,6],
+  ["Psalms",68,6,6],
+  ["Psalms",73,26,26],
+  ["Psalms",84,10,10],
+  ["Psalms",90,17,17],
+  ["Psalms",94,19,19],
+  ["Psalms",126,5,6],
+  ["Psalms",127,1,1],
+  ["Psalms",130,5,6],
+  ["Psalms",138,8,8],
+  ["Psalms",147,3,3],
+  ["Proverbs",11,25,25],
+  ["Proverbs",14,4,4],
+  ["Proverbs",20,5,5],
+  ["Proverbs",24,16,16],
+  ["Proverbs",25,11,11],
+  ["Proverbs",30,8,9],
+  ["Ecclesiastes",7,8,8],
+  ["Ecclesiastes",11,4,4],
+  ["Song of Solomon",8,7,7],
+  ["Isaiah",30,15,15],
+  ["Isaiah",32,17,17],
+  ["Isaiah",42,3,3],
+  ["Isaiah",45,3,3],
+  ["Isaiah",49,15,16],
+  ["Isaiah",64,8,8],
+  ["Jeremiah",6,16,16],
+  ["Jeremiah",17,7,8],
+  ["Jeremiah",20,9,9],
+  ["Ezekiel",22,30,30],
+  ["Daniel",3,17,18],
+  ["Hosea",6,3,3],
+  ["Hosea",10,12,12],
+  ["Joel",2,25,25],
+  ["Amos",5,24,24],
+  ["Jonah",2,8,8],
+  ["Micah",7,8,8],
+  ["Nahum",1,7,7],
+  ["Habakkuk",3,17,18],
+  ["Haggai",2,9,9],
+  ["Zechariah",4,10,10],
+  ["Malachi",3,16,16],
+  ["Matthew",13,44,44],
+  ["Mark",9,24,24],
+  ["Luke",12,32,32],
+  ["Luke",17,10,10],
+  ["John",6,68,68],
+  ["John",21,25,25],
+  ["Acts",17,26,27],
+  ["Acts",20,24,24],
+  ["Romans",11,33,33],
+  ["1 Corinthians",15,58,58],
+  ["2 Corinthians",4,7,7],
+  ["Galatians",6,9,9],
+  ["Ephesians",3,20,20],
+  ["Colossians",2,14,14],
+  ["1 Thessalonians",4,11,11],
+  ["2 Thessalonians",3,5,5],
+  ["Titus",3,4,5],
+  ["Philemon",1,6,6],
+  ["Hebrews",6,10,10],
+  ["James",3,18,18],
+  ["Jude",1,24,25],
+  ["Revelation",2,17,17]
+];
+
+const SR_MAX_BLANKS_BASE = 3;    // blanks cap before pool 2 is unlocked
+const SR_MAX_BLANKS_UNLOCKED = 6; // blanks cap after the deeper pool unlocks
+function srBlankCap(){
+  return (state.scripture && state.scripture.pool2Unlocked) ? SR_MAX_BLANKS_UNLOCKED : SR_MAX_BLANKS_BASE;
+}
+const SR_BLANK_FRAC = 0.25;   // target ~25% of words
+const SR_DAILY_PENALTY_CAP = 3; // daily run ends after this many misses
+const SR_UNLOCK_STREAK = 50;  // flawless practice streak that unlocks pool 2 app-wide
+
+// Systematic archaic/translation normalization so players on other translations aren't walled out.
+// Every answer and every typed guess is reduced through this before comparison.
+const SR_SYNONYMS = {
+  jehovah:'lord', yahweh:'lord', lord:'lord',
+  thou:'you', thee:'you', thy:'your', thine:'your', ye:'you', you:'you', your:'your',
+  art:'are', hast:'have', hath:'has', doth:'does', dost:'do',
+  shalt:'shall', wilt:'will', canst:'can', mayest:'may',
+  saith:'says', said:'said', cometh:'comes', goeth:'goes', liveth:'lives',
+  seeth:'sees', knoweth:'knows', loveth:'loves', giveth:'gives', maketh:'makes',
+  unto:'to', upon:'on', therefore:'so',
+  whosoever:'whoever', whatsoever:'whatever',
+  man:'man', men:'men', // keep as-is anchors
+};
+
+// Reduce a word to its comparison key: lowercase, strip non-letters, then map through synonyms.
+function srKey(word){
+  let w = (word||'').toLowerCase().replace(/[^a-z]/g,'');
+  if(SR_SYNONYMS[w]) w = SR_SYNONYMS[w];
+  return w;
+}
+
+// one-character-off tolerance (handles shew/show, archaic endings, minor typos)
+function srWithinOne(a, b){
+  if(a === b) return true;
+  const la=a.length, lb=b.length;
+  if(Math.abs(la-lb) > 1) return false;
+  // count edit distance up to 2
+  let i=0, j=0, edits=0;
+  while(i<la && j<lb){
+    if(a[i]===b[j]){ i++; j++; continue; }
+    edits++; if(edits>1) return false;
+    if(la>lb) i++;
+    else if(lb>la) j++;
+    else { i++; j++; }
+  }
+  edits += (la-i) + (lb-j);
+  return edits<=1;
+}
+
+function srCheckAnswer(correctRaw, typedRaw){
+  const c = srKey(correctRaw);
+  const t = srKey(typedRaw);
+  if(!t) return false;
+  if(c === t) return true;
+  return srWithinOne(c, t);
+}
+
+// Resolve a reference [book, chapter, vStart, vEnd] to clean verse text from darby.js.
+function srBibleIndex(){
+  if(srBibleIndex._i) return srBibleIndex._i;
+  const i = {};
+  const src = (window.DARBY_BIBLE || []);
+  src.forEach(ch => { i[ch.b + '|' + ch.c] = {}; ch.v.forEach(v => i[ch.b + '|' + ch.c][v[0]] = v[1]); });
+  srBibleIndex._i = i;
+  return i;
+}
+function srResolveBook(book, chapter, idx){
+  if(idx[book + '|' + chapter]) return book;
+  if(book === 'Psalms' && idx['Psalm|' + chapter]) return 'Psalm';
+  return book;
+}
+function srVerseText(ref){
+  const [book, ch, vs, ve] = ref;
+  const idx = srBibleIndex();
+  const rb = srResolveBook(book, ch, idx);
+  const d = idx[rb + '|' + ch] || {};
+  let parts = [];
+  for(let n = vs; n <= ve; n++){ if(d[n]) parts.push(d[n]); }
+  let text = parts.join(' ');
+  // {superscriptions} are Psalm headings, not verse words -> remove whole thing.
+  // [editorial] brackets and *emphasis* stars wrap REAL words (e.g. Darby's "the [faith]
+  // of the Son") -> drop only the markup characters, keep the word. Then collapse whitespace.
+  text = text.replace(/\{[^}]*\}/g, ' ').replace(/[\[\]*]/g, '').replace(/\s+/g, ' ').trim();
+  return text;
+}
+function srRefLabel(ref){
+  const [book, ch, vs, ve] = ref;
+  return book + ' ' + ch + ':' + vs + (ve !== vs ? '-' + ve : '');
+}
+
+// Build a blanked rendering of a verse. Chooses up to SR_MAX_BLANKS words (>3 letters),
+// spread across the verse, varying per play via a seed.
+function srMakeBlanked(text, seed){
+  const words = text.split(' ');
+  const blankable = [];
+  words.forEach((w, i) => { if(w.replace(/[^A-Za-z]/g,'').length > 3) blankable.push(i); });
+  if(blankable.length === 0) return { words, blanks: [] };
+  let nBlank = Math.max(1, Math.round(words.length * SR_BLANK_FRAC));
+  nBlank = Math.min(nBlank, srBlankCap(), blankable.length);
+  // seeded shuffle of blankable indices
+  const pool = blankable.slice();
+  let s = (seed || 0) + text.length;
+  const rand = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  for(let i = pool.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const chosen = pool.slice(0, nBlank).sort((a, b) => a - b);
+  const blanks = chosen.map(i => ({ index: i, answer: words[i].replace(/[^A-Za-z]/g,'') }));
+  return { words, blanks };
+}
+
+// ── game session state (not persisted) ──
+let srSession = null; // { mode:'daily'|'practice', pool:[refs], order:[], pos, correctCount, misses, current, flawless }
+
+function srUnlockedPool(){
+  const base = VERSE_POOL_1.slice();
+  if(state.scripture && state.scripture.pool2Unlocked){ return base.concat(VERSE_POOL_2_EXTRA); }
+  return base;
+}
+
 let currentTaskType = 'onetime';
 let failedTaskQueue = [];
 let pendingRecreateTask = null;
@@ -1728,6 +2101,7 @@ function load(){
   const raw=localStorage.getItem('rd_state_v2');
   if(raw){try{state={...DEFAULT_STATE,...JSON.parse(raw)};}catch(e){}}
   if(!state.grace) state.grace={active:false, startedDate:null};
+  if(!state.scripture) state.scripture={lastPlayedDate:null, bestStreak:0, pool2Unlocked:false, practiceStreak:0};
   if(!state.habits||state.habits.length===0){
     state.habits=[
       {id:uid(),name:'Exercised',                     category:'Physical',  difficulty:'Severe', streak:0},
@@ -1888,7 +2262,7 @@ function syncGracePanel(){
   const panel=document.getElementById('gracePanel');
   if(panel) panel.style.display = on ? 'flex' : 'none';
   // These three are unconditionally visible except during Grace — safe to force either way.
-  ['todaysProgressBlock','dailyHabitsBlock','penaltiesBlock'].forEach(id=>{
+  ['scriptureCardBlock','todaysProgressBlock','dailyHabitsBlock','penaltiesBlock'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.style.display = on ? 'none' : '';
   });
@@ -2153,7 +2527,9 @@ function render(){
     lg.style.setProperty('--lg3sh', Math.round(60+classP*50)+'px');
     lg.style.setProperty('--lg3ah', (0.12+classP*0.25).toFixed(2));
   }
-  document.getElementById('rankName').textContent=rank.rankName;
+  const _rnEl=document.getElementById('rankName');
+  _rnEl.textContent=rank.rankName;
+  _rnEl.setAttribute('data-text', rank.rankName);  // keep the glow-layer copy (::after) in sync
   const _ltIcon=getActiveLimitedTitleIcon();
   const _badge=document.getElementById('rankBadge');
   if(_ltIcon){
@@ -2220,6 +2596,7 @@ function render(){
   renderVigilJoinPrompt();
   renderVigilTaskSection();
   renderWrestleHabit();
+  renderScriptureCard();
   syncGracePanel();
 }
 
@@ -4768,36 +5145,6 @@ function buzz(ms){
 
 // ── One-time point restoration (consecrated bug, v0.8) ──
 
-// ── ONE-TIME: Sam restoration (remove in a future build once answered) ──
-function showSamScreenIfNeeded(){
-  const forceRetry=new URLSearchParams(location.search).get('samretry')==='1';
-  if(state.samRestoreDone && !forceRetry) return;
-  const verseOpen=document.getElementById('verseSplash')&&document.getElementById('verseSplash').classList.contains('open');
-  const anyTitleOpen=Array.from(document.querySelectorAll('.title-screen.open')).length>0;
-  if(verseOpen||anyTitleOpen) return;
-  const s=document.getElementById('samScreen');
-  if(s) s.classList.add('open');
-}
-function samRestore(){
-  // Watching the Master (Apprentice rank 3), halfway through: 1650 + 412
-  state.totalXP=2062;
-  state.highestRankXP=2062;
-  state.points=20;
-  state.playerRace='ascetic';
-  state.raceLockedIn=true;
-  if(state.raceTier===undefined) state.raceTier=0;
-  state.samRestoreDone=true;
-  SFX.redeem();
-  save();
-  document.getElementById('samScreen').classList.remove('open');
-  render();
-}
-function samDismiss(){
-  state.samRestoreDone=true;
-  save();
-  document.getElementById('samScreen').classList.remove('open');
-}
-
 // ══════════════════════════════════════════
 // GUIDE / INFO PAGE
 // ══════════════════════════════════════════
@@ -5314,6 +5661,250 @@ function resetTutorial(){
 }
 
 
+
+// ── SCRIPTURE RECALL — session control, scoring, XP ──
+
+// Daily XP grant tiers, by verses cleared in the run (flat grants, not multipliers)
+function srXpForRun(count){
+  if(count >= 50) return 500;
+  if(count >= 20) return 300;
+  if(count >= 10) return 150;
+  if(count >= 5)  return 75;
+  if(count >= 1)  return 25;
+  return 0;
+}
+
+function srShuffledOrder(n, seed){
+  const a = Array.from({length:n}, (_,i)=>i);
+  let s = seed||Date.now();
+  const rand=()=>{ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; };
+  for(let i=n-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function srAlreadyPlayedToday(){
+  return state.scripture && state.scripture.lastPlayedDate === todayStr();
+}
+
+function srStartSession(mode){
+  document.getElementById('srOverlay').classList.add('open');
+  // The rank-name and logo run infinite text-shadow glow animations that force a full-page
+  // layout every frame (~60/sec) in this engine. They sit behind this opaque overlay, so pause
+  // them while playing — it removes the background layout churn that made typing feel laggy.
+  document.body.classList.add('sr-playing');
+  // The verse text comes from darby.js, loaded as a sibling file. If it isn't present
+  // (e.g. the HTML opened on its own, or a failed deploy), say so instead of going blank.
+  if(!window.DARBY_BIBLE || !window.DARBY_BIBLE.length){
+    document.getElementById('srBody').innerHTML =
+      '<div class="sr-feedback sr-fb-bad" style="margin-top:30px;">The Bible text could not be loaded. Make sure darby.js is in the same folder as the app.</div>'
+      + '<button class="sr-submit" onclick="srClose()">Close</button>';
+    return;
+  }
+  const pool = srUnlockedPool();
+  srSession = {
+    mode, pool,
+    order: srShuffledOrder(pool.length, Date.now()),
+    pos: 0, correctCount: 0, misses: 0, flawless: true, current: null, playSeed: 0
+  };
+  srNextVerse();
+}
+
+function srNextVerse(){
+  if(!srSession) return;
+  if(srSession.pos >= srSession.order.length){
+    // Ran out of verses — reshuffle and keep going (endless)
+    srSession.order = srShuffledOrder(srSession.pool.length, Date.now()+srSession.pos);
+    srSession.pos = 0;
+  }
+  // Find the next verse that actually yields text + at least one blank; skip any that don't.
+  let attempts = 0;
+  let ref, text, built;
+  while(attempts < srSession.order.length){
+    ref = srSession.pool[srSession.order[srSession.pos]];
+    text = srVerseText(ref);
+    srSession.playSeed = (srSession.playSeed + 7919) & 0x7fffffff;
+    built = srMakeBlanked(text, srSession.playSeed + srSession.pos);
+    if(text && built.blanks.length > 0) break;
+    srSession.pos++;
+    attempts++;
+    if(srSession.pos >= srSession.order.length){ srSession.pos = 0; }
+  }
+  srSession.current = { ref, text, built };
+  srRenderVerse();
+}
+
+function srRenderVerse(){
+  const s = srSession; if(!s || !s.current) return;
+  const { ref, built } = s.current;
+  const blankMap = {};
+  built.blanks.forEach((b, i) => { blankMap[b.index] = i; });
+
+  let html = '';
+  built.words.forEach((w, i) => {
+    if(blankMap.hasOwnProperty(i)){
+      const bi = blankMap[i];
+      // Size each box to its answer so long words ("temptation") aren't clipped. Width is
+      // set once here, so nothing resizes while typing (keeps the keyboard responsive).
+      const ansLen = built.blanks[bi].answer.length;
+      const ch = Math.max(5, ansLen + 1);
+      html += `<input class="sr-blank" id="srBlank${bi}" data-bi="${bi}" style="width:${ch}ch;" maxlength="${ansLen + 4}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">`;
+    } else {
+      html += `<span class="sr-word">${w}</span>`;
+    }
+    html += ' ';
+  });
+
+  const statusLine = s.mode === 'daily'
+    ? `<span class="sr-stat">Streak ${s.correctCount}</span><span class="sr-stat">Misses ${s.misses}/${SR_DAILY_PENALTY_CAP}</span>`
+    : `<span class="sr-stat">Streak ${s.correctCount}</span><span class="sr-stat sr-stat-dim">Practice</span>`;
+
+  document.getElementById('srBody').innerHTML = `
+    <div class="sr-status">${statusLine}</div>
+    <div class="sr-ref">${srRefLabel(ref)}</div>
+    <div class="sr-verse">${html}</div>
+    <div class="sr-feedback" id="srFeedback"></div>
+    <button class="sr-submit" id="srSubmitBtn" onclick="srSubmit()">Check</button>
+  `;
+  const first = document.getElementById('srBlank0');
+  if(first) setTimeout(()=>first.focus(), 60);
+  // Enter advances to the next blank (or submits on the last). The next element is captured
+  // once at bind time, so the handler does no DOM lookup per keystroke.
+  const total = built.blanks.length;
+  built.blanks.forEach((b,i)=>{
+    const el=document.getElementById('srBlank'+i);
+    if(!el) return;
+    const next = (i < total-1) ? document.getElementById('srBlank'+(i+1)) : null;
+    el.addEventListener('keydown', ev=>{
+      if(ev.key==='Enter'){
+        ev.preventDefault();
+        if(next) next.focus(); else srSubmit();
+      }
+    });
+  });
+}
+
+function srSubmit(){
+  const s = srSession; if(!s || !s.current) return;
+  const btn = document.getElementById('srSubmitBtn');
+  if(btn && btn.dataset.advance === '1'){ srAdvance(); return; }
+
+  const blanks = s.current.built.blanks;
+  let allRight = true;
+  blanks.forEach((b, i) => {
+    const el = document.getElementById('srBlank' + i);
+    const typed = el ? el.value : '';
+    const ok = srCheckAnswer(b.answer, typed);
+    if(el){
+      el.classList.remove('sr-ok','sr-bad');
+      el.classList.add(ok ? 'sr-ok' : 'sr-bad');
+      el.disabled = true;
+      if(!ok) el.value = b.answer; // reveal the correct word
+    }
+    if(!ok) allRight = false;
+  });
+
+  const fb = document.getElementById('srFeedback');
+  if(allRight){
+    s.correctCount++;
+    if(typeof SFX!=='undefined' && SFX.habitCheck) SFX.habitCheck();
+    if(fb){ fb.textContent = 'Correct'; fb.className = 'sr-feedback sr-fb-ok'; }
+  } else {
+    s.flawless = false;
+    if(typeof SFX!=='undefined' && SFX.penaltyUncheck) SFX.penaltyUncheck();
+    if(s.mode === 'daily'){
+      s.misses++;
+      if(fb){ fb.textContent = `Not quite — miss ${s.misses} of ${SR_DAILY_PENALTY_CAP}`; fb.className = 'sr-feedback sr-fb-bad'; }
+    } else {
+      if(fb){ fb.textContent = 'Not quite — the answers are shown'; fb.className = 'sr-feedback sr-fb-bad'; }
+    }
+  }
+
+  // Practice-mode unlock tracking: flawless streak of correct verses
+  if(s.mode === 'practice'){
+    if(allRight){
+      state.scripture.practiceStreak = (state.scripture.practiceStreak || 0) + 1;
+      if(!state.scripture.pool2Unlocked && state.scripture.practiceStreak >= SR_UNLOCK_STREAK){
+        state.scripture.pool2Unlocked = true;
+        srSession.pool = srUnlockedPool();
+        if(fb){ fb.innerHTML = 'Correct — <strong>you’ve unlocked the deeper verse set.</strong>'; }
+      }
+    } else {
+      state.scripture.practiceStreak = 0;
+    }
+    save();
+  }
+
+  // Daily run: end immediately if misses hit the cap
+  if(s.mode === 'daily' && s.misses >= SR_DAILY_PENALTY_CAP){
+    srEndDailyRun();
+    return;
+  }
+
+  if(btn){ btn.textContent = s.mode==='daily' ? 'Next' : 'Next verse'; btn.dataset.advance = '1'; }
+}
+
+function srAdvance(){
+  const s = srSession; if(!s) return;
+  const btn = document.getElementById('srSubmitBtn');
+  if(btn){ btn.dataset.advance = '0'; }
+  s.pos++;
+  srNextVerse();
+}
+
+function srEndDailyRun(){
+  const s = srSession; if(!s) return;
+  const count = s.correctCount;
+  const xp = srXpForRun(count);
+  state.totalXP = (state.totalXP || 0) + xp;
+  state.scripture.lastPlayedDate = todayStr();
+  if(count > (state.scripture.bestStreak || 0)) state.scripture.bestStreak = count;
+  save();
+  if(typeof triggerXPPulse === 'function') triggerXPPulse();
+  document.getElementById('srBody').innerHTML = `
+    <div class="sr-end">
+      <div class="sr-end-eyebrow">Run Complete</div>
+      <div class="sr-end-count">${count}</div>
+      <div class="sr-end-label">${count === 1 ? 'verse' : 'verses'} recalled</div>
+      <div class="sr-end-xp">+${xp} XP</div>
+      <button class="sr-submit" onclick="srClose()">Done</button>
+    </div>`;
+  render();
+}
+
+function srClose(){
+  document.getElementById('srOverlay').classList.remove('open');
+  document.body.classList.remove('sr-playing');
+  srSession = null;
+  render();
+}
+
+function srOpenDaily(){
+  if(srAlreadyPlayedToday()){ return; }
+  srStartSession('daily');
+}
+function srOpenPractice(){
+  const panel=document.getElementById('headerMenuPanel');
+  if(panel) panel.classList.remove('open');
+  srStartSession('practice');
+}
+
+// The Today card: shown unless already played today; hidden during Grace via the card's own block.
+function renderScriptureCard(){
+  const card = document.getElementById('scriptureCard');
+  if(!card) return;
+  if(srAlreadyPlayedToday()){
+    card.innerHTML = `
+      <div class="sr-card-eyebrow">Scripture Recall</div>
+      <div class="sr-card-done">Today’s run is complete. Come back tomorrow.</div>`;
+  } else {
+    card.innerHTML = `
+      <div class="sr-card-eyebrow">Scripture Recall</div>
+      <div class="sr-card-sub">Fill in the words. One run a day — go as far as you can.</div>
+      <button class="sr-card-btn" onclick="srOpenDaily()">Begin Today’s Run</button>`;
+  }
+}
+
+
 // ══════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════
@@ -5322,7 +5913,6 @@ checkDayReset();
 render();
 syncMenuState();
 showVerseSplash();
-showSamScreenIfNeeded();
 initFirebase();
 setTimeout(maybeStartTodayTour, 600);
 if(state.verseSeenDate===todayStr()) processFailedTaskQueue();
