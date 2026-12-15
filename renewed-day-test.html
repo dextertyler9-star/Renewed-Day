@@ -537,9 +537,9 @@
   .sr-stat { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-dim); }
   .sr-stat-dim { color:var(--text-dim); }
   .sr-ref { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:14px; }
-  .sr-verse { font-size:19px; line-height:2.1; color:var(--text); }
+  .sr-verse { font-size:18px; line-height:1.9; color:var(--text); }
   .sr-word { }
-  .sr-blank { display:inline-block; width:90px; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 2px; }
+  .sr-blank { display:inline-block; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 1px; vertical-align:baseline; min-width:48px; }
   .sr-blank:focus { outline:none; border-bottom-color:var(--gold); background:rgba(201,168,76,0.12); }
   .sr-blank.sr-ok { color:#7abf8a; border-bottom-color:#7abf8a; }
   .sr-blank.sr-bad { color:#bf6a6a; border-bottom-color:#bf6a6a; }
@@ -1976,7 +1976,11 @@ const VERSE_POOL_2_EXTRA=[
   ["Revelation",2,17,17]
 ];
 
-const SR_MAX_BLANKS = 6;      // hard cap on blanks per verse screen
+const SR_MAX_BLANKS_BASE = 3;    // blanks cap before pool 2 is unlocked
+const SR_MAX_BLANKS_UNLOCKED = 6; // blanks cap after the deeper pool unlocks
+function srBlankCap(){
+  return (state.scripture && state.scripture.pool2Unlocked) ? SR_MAX_BLANKS_UNLOCKED : SR_MAX_BLANKS_BASE;
+}
 const SR_BLANK_FRAC = 0.25;   // target ~25% of words
 const SR_DAILY_PENALTY_CAP = 3; // daily run ends after this many misses
 const SR_UNLOCK_STREAK = 50;  // flawless practice streak that unlocks pool 2 app-wide
@@ -2067,7 +2071,7 @@ function srMakeBlanked(text, seed){
   words.forEach((w, i) => { if(w.replace(/[^A-Za-z]/g,'').length > 3) blankable.push(i); });
   if(blankable.length === 0) return { words, blanks: [] };
   let nBlank = Math.max(1, Math.round(words.length * SR_BLANK_FRAC));
-  nBlank = Math.min(nBlank, SR_MAX_BLANKS, blankable.length);
+  nBlank = Math.min(nBlank, srBlankCap(), blankable.length);
   // seeded shuffle of blankable indices
   const pool = blankable.slice();
   let s = (seed || 0) + text.length;
@@ -5767,7 +5771,11 @@ function srRenderVerse(){
   built.words.forEach((w, i) => {
     if(blankMap.hasOwnProperty(i)){
       const bi = blankMap[i];
-      html += `<input class="sr-blank" id="srBlank${bi}" data-bi="${bi}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">`;
+      // Size each box to its answer so long words ("temptation") aren't clipped. Width is
+      // set once here, so nothing resizes while typing (keeps the keyboard responsive).
+      const ansLen = built.blanks[bi].answer.length;
+      const ch = Math.max(5, ansLen + 1);
+      html += `<input class="sr-blank" id="srBlank${bi}" data-bi="${bi}" style="width:${ch}ch;" maxlength="${ansLen + 4}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">`;
     } else {
       html += `<span class="sr-word">${w}</span>`;
     }
@@ -5787,14 +5795,16 @@ function srRenderVerse(){
   `;
   const first = document.getElementById('srBlank0');
   if(first) setTimeout(()=>first.focus(), 60);
-  // Enter key advances through blanks / submits
+  // Enter advances to the next blank (or submits on the last). The next element is captured
+  // once at bind time, so the handler does no DOM lookup per keystroke.
+  const total = built.blanks.length;
   built.blanks.forEach((b,i)=>{
     const el=document.getElementById('srBlank'+i);
     if(!el) return;
+    const next = (i < total-1) ? document.getElementById('srBlank'+(i+1)) : null;
     el.addEventListener('keydown', ev=>{
       if(ev.key==='Enter'){
         ev.preventDefault();
-        const next=document.getElementById('srBlank'+(i+1));
         if(next) next.focus(); else srSubmit();
       }
     });
