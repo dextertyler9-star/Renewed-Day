@@ -124,8 +124,8 @@
   .rli-dot.done { background:var(--gold); }
   .rli-dot.current { background:var(--gold); box-shadow:0 0 6px 2px var(--gold-glow); }
   .rli-dot.future { background:#333; }
-  .rli-rank-name { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; }
-  .rli-arrow { margin-left:auto; color:var(--gold-dim); font-size:11px; transition:transform 0.2s; }
+  .rli-rank-name { font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:0.06em; text-transform:uppercase; }
+  .rli-arrow { margin-left:auto; color:var(--gold-dim); font-size:20px; transition:transform 0.2s; }
   .rank-ladder-item.unfurled .rli-arrow { transform:rotate(180deg); }
   .rli-rank-name.done { color:var(--gold-dim); }
   .rli-rank-name.current { color:var(--gold); font-weight:600; }
@@ -209,13 +209,11 @@
   .task-del-btn:hover { color:var(--red-bright); }
 
   /* ── ACCOUNTABILITY ── */
-  .accountability-note { margin:0 20px; font-size:13px; color:#5a4040; font-style:italic; line-height:1.5; padding:6px 12px; border-left:2px solid #2a1414; }
 
   /* ── REWARDS TAB ── */
   .rewards-points-banner { margin:14px 20px; background:linear-gradient(135deg,#100e08,#12100a); border:1px solid #3a2a14; border-radius:10px; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; }
   .rpb-label { font-size:13px; color:#8a6030; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:2px; }
   .rpb-val { font-family:'Oswald',sans-serif; font-size:36px; font-weight:700; color:var(--copper); line-height:1; }
-  .rpb-sub { font-size:13px; color:#6a5030; margin-top:2px; }
   .rpb-icon { font-size:32px; opacity:0.4; }
   .rewards-list { padding:0 20px; display:flex; flex-direction:column; gap:8px; }
   .reward-item { background:var(--card); border:1px solid var(--border); border-radius:9px; display:flex; align-items:center; padding:12px 14px; gap:12px; }
@@ -284,10 +282,6 @@
   .cov-return:hover { background:var(--copper-glow); }
 
   /* ── CLASS COVENANT CARD ── */
-  .covenant-card { margin:0 20px; background:linear-gradient(135deg,#100e08,#12100a); border:1px solid var(--gold-dim); border-radius:9px; padding:13px 16px; }
-  .cov-card-eyebrow { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:4px; }
-  .cov-card-text { font-size:14px; font-style:italic; color:#c0a870; line-height:1.5; margin-bottom:4px; }
-  .cov-card-ref { font-family:'Oswald',sans-serif; font-size:12px; color:var(--gold-dim); letter-spacing:0.06em; }
 
   /* ── SEASONAL RITES ── */
   .rite-active-banner { margin:10px 20px 0; border-radius:9px; padding:14px 16px; border:1px solid; }
@@ -296,8 +290,6 @@
   .rab-eyebrow { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#4a7aaa; margin-bottom:4px; }
   .rab-name { font-family:'Oswald',sans-serif; font-size:16px; font-weight:700; color:#7ab8e8; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px; }
   .rab-verse { font-size:13px; font-style:italic; color:#6090b0; line-height:1.5; margin-bottom:4px; }
-  .rab-ref { font-family:'Oswald',sans-serif; font-size:12px; color:#4a7aaa; letter-spacing:0.06em; }
-  .rab-countdown { font-family:'Oswald',sans-serif; font-size:13px; color:#4a7aaa; margin-top:6px; letter-spacing:0.06em; }
   .rab-none { font-size:13px; color:var(--text-dim); font-style:italic; }
 
   /* ── RITES TAB ── */
@@ -399,7 +391,6 @@
   /* ── THE RECORD ── */
   .record-panel { padding:16px 0 40px; }
   .record-cycle-header { padding:8px 20px 16px; text-align:center; }
-  .record-cycle-day { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-dim); }
   .record-card { background:var(--card); border:1px solid var(--border); border-radius:10px; margin:0 20px 16px; padding:16px 16px; }
   .record-card-title { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:4px; }
   .record-card-sub { font-size:13px; color:#9aacbc; line-height:1.55; margin-bottom:12px; }
@@ -421,10 +412,6 @@
   .record-stage-label { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#4a5a6a; margin-bottom:6px; }
   .record-prompt { font-size:13px; color:var(--text); line-height:1.65; margin-bottom:12px; font-style:italic; border-left:2px solid var(--gold-dim); padding-left:12px; }
   .record-heartbeat { display:flex; align-items:center; justify-content:space-between; }
-  .record-heartbeat-pct { font-family:'Oswald',sans-serif; font-size:28px; color:var(--gold); }
-  .record-heartbeat-verdict { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; }
-  .record-heartbeat-verdict.pass { color:#7abf8a; }
-  .record-heartbeat-verdict.fail { color:#bf6a6a; }
   .record-titles { display:flex; flex-direction:column; gap:6px; }
   .record-title-chip { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); background:rgba(201,168,76,0.06); border:1px solid var(--gold-dim); border-radius:6px; padding:7px 10px; display:flex; justify-content:space-between; }
   .record-archive-item { padding:10px 0; border-bottom:1px solid var(--border); }
@@ -432,15 +419,12 @@
   .record-archive-week { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.1em; color:var(--gold-dim); text-transform:uppercase; margin-bottom:5px; }
   .record-archive-line { font-size:13px; color:#9aacbc; line-height:1.65; }
   .record-test-controls { margin:0 20px 20px; padding:12px; border:1px dashed #4a3a2a; border-radius:8px; }
-  .record-test-controls-label { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#8a6a3a; margin-bottom:8px; }
-  .record-test-btn { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#c0a060; border:1px solid #4a3a2a; background:none; padding:8px 12px; border-radius:6px; cursor:pointer; margin:0 6px 6px 0; }
 
   .record-consec-bar-track { width:100%; height:8px; background:#1a1a1a; border-radius:4px; overflow:hidden; margin:8px 0 6px; }
   .record-consec-bar-fill { height:100%; border-radius:4px; transition:width 0.5s ease; }
   .record-consec-pct { font-family:'Oswald',sans-serif; font-size:12px; color:var(--text-dim); }
   .record-consec-word { font-size:13px; color:#9aacbc; margin-bottom:2px; }
   .record-vigil-day { font-family:'Oswald',sans-serif; font-size:16px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); }
-  .record-vigil-name { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold-dim); margin-top:4px; }
   .record-join-prompt { text-align:center; padding:20px 16px; }
   .record-join-text { font-size:14px; color:var(--text); margin-bottom:16px; line-height:1.5; }
   .record-join-btns { display:flex; gap:10px; }
@@ -465,13 +449,6 @@
   .ts-btn { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:none; padding:14px 32px; border-radius:8px; cursor:pointer; }
   .ts-btn:hover { background:rgba(201,168,76,0.08); }
 
-  .today-title-box { margin:14px 20px 0; padding:14px 16px; background:var(--card); border:1px solid var(--gold-dim); border-radius:10px; }
-  .ttb-title { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:10px; }
-  .ttb-list { display:flex; flex-direction:column; gap:7px; }
-  .ttb-chip { display:flex; align-items:center; gap:10px; padding:8px 10px; background:rgba(201,168,76,0.05); border:1px solid var(--gold-dim); border-radius:7px; cursor:pointer; }
-  .ttb-chip-icon { font-size:18px; color:var(--gold); }
-  .ttb-chip-name { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); flex:1; }
-  .ttb-chip-bonus { font-family:'Oswald',sans-serif; font-size:12px; color:var(--text-dim); }
 
   .header-menu-btn { background:none; border:none; color:var(--gold-dim); font-size:18px; cursor:pointer; padding:0 2px; line-height:1; }
   .header-menu-btn:hover { color:var(--gold); }
@@ -490,7 +467,6 @@
   .hmp-input { width:100%; background:#0c0c0e; border:1px solid var(--border); border-radius:7px; padding:9px 11px; color:var(--text); font-size:13px; font-family:'Inter',sans-serif; resize:vertical; min-height:54px; box-sizing:border-box; }
   .hmp-input:focus { outline:none; border-color:var(--gold-dim); }
 
-  .restore-amt-removed {}
 
   /* ── GUIDE / INFO OVERLAY ── */
   .guide-overlay { display:none; position:fixed; inset:0; background:#070709; z-index:480; flex-direction:column; }
@@ -502,8 +478,6 @@
   .guide-scroll { overflow-y:auto; padding:20px; -webkit-overflow-scrolling:touch; }
   .guide-section-label { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold-dim); margin:24px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
   .guide-section-label:first-child { margin-top:0; }
-  .guide-intro { font-size:14px; color:#9aacbc; line-height:1.7; margin-bottom:16px; }
-  .guide-intro em { color:#c0a870; font-style:italic; }
   /* Collapsible items */
   .guide-item { border:1px solid var(--border); border-radius:9px; margin-bottom:10px; overflow:hidden; }
   .guide-item-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; cursor:pointer; background:var(--card); }
@@ -520,7 +494,6 @@
   .guide-begin { margin-top:14px; padding:12px 14px; background:rgba(201,168,76,0.06); border-left:2px solid var(--gold-dim); border-radius:6px; }
   .guide-begin-label { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:6px; }
   .guide-begin-text { font-size:13px; color:#9aacbc; line-height:1.6; }
-  .guide-note { font-size:13px; color:#7a8a9a; font-style:italic; line-height:1.6; margin-top:10px; }
 
   /* ── SUMMER FORGE weekly check-off ── */
   .forge-rewards { margin:10px 0; padding:11px 13px; background:var(--card2); border-radius:8px; }
@@ -532,19 +505,55 @@
   .forge-reason-arrow { transition:transform 0.2s; font-size:12px; }
   .forge-reason-body { padding:0 13px 13px; font-size:13px; color:#9aacbc; line-height:1.65; font-style:italic; }
   .forge-weeks { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
-  .forge-week { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); cursor:pointer; text-align:left; width:100%; }
+  .forge-week { display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:9px; border:1px solid var(--border); background:var(--card); text-align:left; width:100%; box-sizing:border-box; }
   .forge-week-check { width:26px; height:26px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:'Oswald',sans-serif; font-size:13px; color:#5a6a7a; flex-shrink:0; }
-  .forge-week-text { font-size:14px; color:var(--text); display:flex; flex-direction:column; gap:2px; }
+  .forge-week-text { font-size:14px; color:var(--text); display:flex; flex-direction:column; gap:2px; flex:1; }
   .forge-week-num { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); }
   .forge-week.active { border-color:var(--gold-dim); background:rgba(201,168,76,0.06); }
   .forge-week.active .forge-week-check { border-color:var(--gold); color:var(--gold); }
   .forge-week.done .forge-week-check { background:var(--gold-dim); border-color:var(--gold); color:#000; }
   .forge-week.done .forge-week-text { color:var(--text-dim); }
-  .forge-week.locked { opacity:0.4; cursor:default; }
-  .forge-week:disabled { cursor:default; }
-  .forge-week.done { cursor:default; }
+  .forge-week.locked { opacity:0.4; }
+  .forge-week-complete-btn { flex-shrink:0; font-family:'Oswald',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.08); padding:9px 16px; border-radius:7px; cursor:pointer; }
+  .forge-week-complete-btn:hover { background:rgba(201,168,76,0.16); }
 
   /* ── BIBLE READER ── */
+
+  /* ── SCRIPTURE RECALL ── */
+  .sr-card { background:var(--card2,#15130f); border:1px solid var(--gold-dim); border-radius:12px; padding:16px 18px; margin:14px 20px 0; }
+  .sr-card-eyebrow { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .sr-card-sub { font-size:13px; color:var(--text-dim); line-height:1.5; margin-bottom:12px; }
+  .sr-card-done { font-size:13px; color:var(--text-dim); line-height:1.5; }
+  .sr-card-btn { width:100%; font-family:'Oswald',sans-serif; font-size:14px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.08); padding:12px; border-radius:9px; cursor:pointer; }
+  .sr-card-btn:hover { background:rgba(201,168,76,0.16); }
+  .sr-overlay { display:none; position:fixed; inset:0; background:#0a0a0c; z-index:1000; flex-direction:column; isolation:isolate; }
+  .sr-overlay.open { display:flex; }
+  .sr-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+  .sr-header-title { font-family:'Oswald',sans-serif; font-size:15px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); }
+  .sr-close-btn { background:none; border:none; color:var(--text-dim); font-size:18px; cursor:pointer; padding:4px 8px; }
+  .sr-scroll { flex:1; overflow-y:auto; }
+  .sr-inner { max-width:600px; margin:0 auto; padding:24px 20px 60px; }
+  .sr-status { display:flex; gap:14px; margin-bottom:18px; }
+  .sr-stat { font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold-dim); }
+  .sr-stat-dim { color:var(--text-dim); }
+  .sr-ref { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-bottom:14px; }
+  .sr-verse { font-size:19px; line-height:2.1; color:var(--text); }
+  .sr-word { }
+  .sr-blank { display:inline-block; width:90px; font-size:17px; font-family:inherit; text-align:center; color:var(--gold); background:rgba(201,168,76,0.06); border:none; border-bottom:2px solid var(--gold-dim); border-radius:4px 4px 0 0; padding:2px 4px; margin:0 2px; }
+  .sr-blank:focus { outline:none; border-bottom-color:var(--gold); background:rgba(201,168,76,0.12); }
+  .sr-blank.sr-ok { color:#7abf8a; border-bottom-color:#7abf8a; }
+  .sr-blank.sr-bad { color:#bf6a6a; border-bottom-color:#bf6a6a; }
+  .sr-feedback { min-height:22px; font-size:14px; margin:18px 0; }
+  .sr-fb-ok { color:#7abf8a; }
+  .sr-fb-bad { color:#bf6a6a; }
+  .sr-submit { width:100%; font-family:'Oswald',sans-serif; font-size:15px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.1); padding:14px; border-radius:9px; cursor:pointer; margin-top:6px; }
+  .sr-submit:hover { background:rgba(201,168,76,0.18); }
+  .sr-end { text-align:center; padding:40px 0; }
+  .sr-end-eyebrow { font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim); margin-bottom:16px; }
+  .sr-end-count { font-family:'Oswald',sans-serif; font-size:64px; font-weight:700; color:var(--gold); line-height:1; }
+  .sr-end-label { font-size:14px; color:var(--text-dim); margin-top:6px; }
+  .sr-end-xp { font-family:'Oswald',sans-serif; font-size:22px; color:var(--gold); margin:22px 0 28px; }
+
   .bible-overlay { display:none; position:fixed; inset:0; background:#0a0a0c; z-index:1000; flex-direction:column; isolation:isolate; }
   .bible-overlay.open { display:flex; }
   .bible-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px 12px; border-bottom:1px solid var(--border); flex-shrink:0; background:#0a0a0c; }
@@ -576,6 +585,64 @@
   .routine-step-name { flex:1; font-size:14px; color:var(--text); }
   .routine-step.done .routine-step-name { color:var(--text-dim); text-decoration:line-through; }
   .routine-step-xp { font-family:'Oswald',sans-serif; font-size:12px; color:var(--gold-dim); }
+
+  /* ── GRACE MECHANIC ── */
+  .grace-panel { background:var(--card); border:1px solid var(--gold-dim); border-radius:12px; margin:12px 20px; padding:28px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .grace-panel-title { font-family:'Oswald',sans-serif; font-size:19px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+  .grace-panel-text { font-size:14px; color:var(--text-dim); line-height:1.65; max-width:340px; margin-bottom:22px; }
+  .grace-panel-btn { font-family:'Oswald',sans-serif; font-size:14px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); background:rgba(201,168,76,0.08); padding:13px 34px; border-radius:9px; cursor:pointer; }
+  .grace-panel-btn:hover { background:rgba(201,168,76,0.15); }
+
+  /* ── MONTHLY HEATMAP ── */
+  .month-row { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:2px 0; margin-bottom:2px; overflow:hidden; }
+  .month-row-head { width:100%; display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:none; border:none; cursor:pointer; font-family:'Oswald',sans-serif; }
+  .month-row-label { font-size:14px; letter-spacing:0.04em; color:var(--text); text-transform:uppercase; }
+  .month-row-right { font-size:14px; color:var(--gold); display:flex; align-items:center; gap:6px; }
+  .month-row-arrow { font-size:20px; color:var(--gold-dim); }
+  .month-row-bar-track { height:4px; background:var(--border); border-radius:2px; margin:0 14px 12px; overflow:hidden; }
+  .month-row-bar-fill { height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); }
+  .month-row-detail { padding:4px 14px 14px; }
+  .month-row-daylist { display:flex; flex-direction:column; gap:6px; margin-top:14px; }
+  .heatmap-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .heatmap-wd { text-align:center; font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:0.06em; color:var(--text-dim); padding-bottom:3px; }
+  .heatmap-cell { position:relative; aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:5px; font-size:11px; color:#8a94a0; }
+  .heatmap-cell.empty-pad { visibility:hidden; }
+  .heatmap-cell.tier-0 { background:var(--bg); border:1px solid var(--border); }
+  .heatmap-cell.tier-1 { background:rgba(201,168,76,0.22); color:#c9c0a8; }
+  .heatmap-cell.tier-2 { background:rgba(201,168,76,0.5); color:#1a1a1a; }
+  .heatmap-cell.tier-3 { background:var(--gold); color:#151008; font-weight:600; }
+  .heatmap-cell.tier-grace { background:rgba(106,154,192,0.35); color:#c8d8e6; }
+  .heatmap-penalty-dot { position:absolute; top:2px; right:2px; width:6px; height:6px; border-radius:50%; background:#c05050; }
+  .tier-grace-bar { background:linear-gradient(90deg,#4a6a85,#6a9ac0) !important; }
+
+  /* ── TUTORIAL / TOUR ── */
+  .tour-blocker { position:fixed; inset:0; z-index:2000; background:transparent; }
+  .tour-cutout { position:fixed; z-index:2001; border-radius:10px; pointer-events:none;
+    box-shadow:0 0 0 9999px rgba(0,0,0,0.84), 0 0 0 2px var(--gold) inset;
+    transition:top 0.28s ease, left 0.28s ease, width 0.28s ease, height 0.28s ease; }
+  .tour-card { position:fixed; z-index:2002; max-width:340px; width:calc(100% - 32px);
+    background:var(--card2); border:1px solid var(--gold-dim); border-radius:12px;
+    padding:18px 18px 14px; box-shadow:0 10px 34px rgba(0,0,0,0.6); }
+  .tour-step-count { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--text-dim); margin-bottom:7px; }
+  .tour-title { font-family:'Oswald',sans-serif; font-size:17px; font-weight:600; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:9px; }
+  .tour-body { font-size:14px; line-height:1.62; color:#c2ccd6; margin-bottom:16px; }
+  .tour-body strong { color:var(--gold-dim); }
+  .tour-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .tour-nav { display:flex; gap:8px; }
+  .tour-skip, .tour-back, .tour-next { font-family:'Oswald',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:0.08em; text-transform:uppercase; padding:10px 16px; border-radius:8px; cursor:pointer; }
+  .tour-skip { background:none; border:none; color:var(--text-dim); padding-left:0; }
+  .tour-back { background:none; border:1px solid var(--border); color:var(--text-dim); }
+  .tour-next { background:rgba(201,168,76,0.1); border:1px solid var(--gold-dim); color:var(--gold); }
+  .tour-next:hover { background:rgba(201,168,76,0.2); }
+
+  .guide-tutorial-btn { width:100%; margin:22px 0 6px; font-family:'Oswald',sans-serif; font-size:14px; font-weight:600;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim);
+    background:rgba(201,168,76,0.08); padding:14px; border-radius:9px; cursor:pointer; }
+  .guide-tutorial-btn:hover { background:rgba(201,168,76,0.16); }
+  .guide-tutorial-note { font-size:12px; color:var(--text-dim); line-height:1.55; margin-bottom:6px; }
   ::-webkit-scrollbar { width:4px; }
   ::-webkit-scrollbar-track { background:transparent; }
   ::-webkit-scrollbar-thumb { background:#2a2a2a; border-radius:2px; }
@@ -595,8 +662,8 @@
       <div class="header-date-col">
         <div class="date-label" id="dateLabel"></div>
         <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
-          <div class="build-version">v0.18</div>
-          <button class="header-menu-btn" onclick="toggleHeaderMenu()" aria-label="Menu">&#9776;</button>
+          <div class="build-version">v0.23</div>
+          <button class="header-menu-btn" id="headerMenuBtn" onclick="toggleHeaderMenu()" aria-label="Menu">&#9776;</button>
         </div>
       </div>
     </div>
@@ -606,6 +673,7 @@
   <div class="header-menu-panel" id="headerMenuPanel">
     <div class="hmp-row" style="flex-direction:column;align-items:stretch;gap:8px;">
       <button class="hmp-action" onclick="openGuide()">Guide &amp; The Seven Disciplines</button>
+      <button class="hmp-action" onclick="srOpenPractice()">Scripture Recall — Practice</button>
     </div>
     <div class="hmp-divider"></div>
     <!-- ACCOUNT / CLOUD -->
@@ -637,23 +705,39 @@
       </div>
     </div>
     <div class="hmp-row">
-      <span class="hmp-label">Ambient Music <span style="opacity:0.6;font-size:11px;">(test)</span></span>
-      <div class="hmp-toggle">
-        <button class="hmp-opt" id="ambientOnBtn" onclick="setAmbient(true)">On</button>
-        <button class="hmp-opt" id="ambientOffBtn" onclick="setAmbient(false)">Off</button>
-      </div>
-    </div>
-    <div class="hmp-row">
       <span class="hmp-label">Haptics</span>
       <div class="hmp-toggle">
         <button class="hmp-opt" id="hapticsOnBtn" onclick="setHaptics(true)">On</button>
         <button class="hmp-opt" id="hapticsOffBtn" onclick="setHaptics(false)">Off</button>
       </div>
     </div>
+    <div class="hmp-row">
+      <span class="hmp-label">Ambient Music</span>
+      <div class="hmp-toggle">
+        <button class="hmp-opt" id="ambientOnBtn" onclick="setAmbient(true)">On</button>
+        <button class="hmp-opt" id="ambientOffBtn" onclick="setAmbient(false)">Off</button>
+      </div>
+    </div>
     <div class="hmp-divider"></div>
     <div class="hmp-row" style="flex-direction:column;align-items:stretch;gap:8px;">
-      <span class="hmp-label" style="color:#a05050;">Start Fresh</span>
-      <button class="hmp-action hmp-danger" onclick="startFresh()">Wipe &amp; Reset to Defaults</button>
+      <span class="hmp-label">Grace</span>
+      <button class="hmp-action" onclick="openGraceIntro()">Take a Grace Period</button>
+    </div>
+  </div>
+
+  <!-- TUTORIAL / TOUR OVERLAY -->
+  <div class="tour-blocker" id="tourBlocker" style="display:none;"></div>
+  <div class="tour-cutout" id="tourCutout" style="display:none;"></div>
+  <div class="tour-card" id="tourCard" style="display:none;">
+    <div class="tour-step-count" id="tourStepCount"></div>
+    <div class="tour-title" id="tourTitle"></div>
+    <div class="tour-body" id="tourBody"></div>
+    <div class="tour-actions">
+      <button class="tour-skip" onclick="endTour()">Skip</button>
+      <div class="tour-nav">
+        <button class="tour-back" id="tourBackBtn" onclick="tourPrev()">Back</button>
+        <button class="tour-next" id="tourNextBtn" onclick="tourNext()">Next</button>
+      </div>
     </div>
   </div>
 
@@ -670,13 +754,13 @@
   <div class="tab-panel active" id="tab-today">
 
     <!-- Inline verse -->
-    <div class="inline-verse" onclick="showCovenantSplash()">
+    <div class="inline-verse" id="covenantCard" onclick="showCovenantSplash()">
       <div class="iv-eyebrow">Class Covenant</div>
       <div class="iv-verse" id="ivVerse"></div>
       <div class="iv-ref" id="ivRef"></div>
     </div>
 
-    <div class="rank-card">
+    <div class="rank-card" id="rankCard">
       <div class="rank-row">
         <div class="rank-labels">
           <div class="race-eyebrow" id="raceEyebrow">Class I — Apprentice</div>
@@ -717,19 +801,27 @@
       <div class="xp-mult-val" id="xpMultVal">2×</div>
     </div>
 
+    <!-- SCRIPTURE RECALL daily card -->
+    <div id="scriptureCardBlock">
+      <div class="sr-card" id="scriptureCard"></div>
+    </div>
+
+    <!-- GRACE PANEL — the one and only Grace UI, shown in place of everything below when active -->
+    <div class="grace-panel" id="gracePanel" style="display:none;">
+      <div class="grace-panel-title">Grace</div>
+      <div class="grace-panel-text">You've taken a Grace Period. Habits, your calling, penalties, and vigil engagement are all paused — nothing you do or don't do here counts against you right now. Streaks are frozen, and Consecrated takes no points during this time. The vigil's week still passes in the background, since time doesn't stop, but you won't be marked for engaging or not while you rest. Come back whenever you're ready.</div>
+      <button class="grace-panel-btn" onclick="endGrace()">Completed</button>
+    </div>
+
+    <div id="todaysProgressBlock">
     <div class="section-header" style="padding-bottom:6px;"><div class="section-title">Today's Progress</div></div>
     <div class="daily-progress">
       <div class="dp-row"><div class="dp-label" id="dpLabel">0 of 0 completed</div><div class="dp-pct" id="dpPct">0%</div></div>
       <div class="dp-track"><div class="dp-fill" id="dpFill" style="width:0%"></div></div>
     </div>
-
-    <!-- RITE DISCIPLINES SECTION -->
-    <div id="riteDisciplinesSection" style="display:none;">
-      <div class="section-header" id="riteDisciplinesHeader" style="padding-bottom:6px;display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px;"></div>
-      <div class="habits-list" id="riteDisciplinesList"></div>
-      <div class="divider" style="margin-bottom:0;"></div>
     </div>
 
+    <div id="dailyHabitsBlock">
     <div class="section-header">
       <div class="section-title">Daily Habits <span id="habitCounter" style="color:var(--text-dim);font-size:12px;font-weight:400;letter-spacing:0.04em;">0 / 15</span></div>
       <button class="add-btn" onclick="openAddHabitModal()">+ Add</button>
@@ -745,6 +837,7 @@
       <div class="habits-list" id="raceHabitsList"></div>
       <div class="divider"></div>
     </div>
+    </div>
     <!-- VIGIL TASK SECTION -->
     <div id="vigilTaskSection" style="display:none;">
       <div class="section-header">
@@ -753,6 +846,7 @@
       <div class="habits-list" id="vigilTaskList"></div>
       <div class="divider"></div>
     </div>
+    <div id="penaltiesBlock">
     <div class="section-header">
       <div class="section-title" style="color:#5a3a3a;">Penalties</div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -763,6 +857,7 @@
       </div>
     </div>
     <div class="habits-list" id="penaltyList" style="margin-top:8px;"></div>
+    </div>
 
     <div class="divider"></div>
     <div class="section-header"><div class="section-title">Recent History</div></div>
@@ -827,6 +922,17 @@
   </div>
 
   <!-- ONE-TIME: SAM PROGRESS RESTORATION (iOS reinstall data loss) -->
+  <!-- GRACE INTRO / CONFIRMATION -->
+  <div class="title-screen" id="graceIntroScreen">
+    <div class="ts-eyebrow">A Season of Rest</div>
+    <div class="ts-name" style="font-size:22px;">Take a Grace Period?</div>
+    <div class="ts-why" style="margin-top:16px;max-width:340px;">Grace pauses your daily habits, your calling, your penalties, and vigil engagement — nothing is judged while it's active. Streaks freeze exactly where they are, and Consecrated takes no points during this time. The vigil's week still passes in the background, since time doesn't stop, but you won't be marked for engaging or not while you rest. Rites continue on their own track. Use this for a busy season, a vacation, or a hard stretch of life. End it whenever you're ready to return — there's no deadline.</div>
+    <div style="display:flex;gap:10px;margin-top:24px;">
+      <button class="ts-btn" onclick="activateGrace()">Begin Grace Period</button>
+      <button class="ts-btn" style="border:none;color:var(--text-dim);" onclick="closeGraceIntro()">Not Now</button>
+    </div>
+  </div>
+
   <div class="title-screen" id="samScreen">
     <div class="ts-eyebrow">A Question</div>
     <div class="ts-name" style="font-size:24px;">Are you Sam?</div>
@@ -849,6 +955,15 @@
     <div class="bible-footer">
       <button class="bible-complete-btn" id="bibleCompleteBtn" onclick="completeBibleReading()">Mark Completed Today</button>
     </div>
+  </div>
+
+  <!-- SCRIPTURE RECALL OVERLAY -->
+  <div class="sr-overlay" id="srOverlay">
+    <div class="sr-header">
+      <div class="sr-header-title">Scripture Recall</div>
+      <button class="sr-close-btn" onclick="srClose()">✕</button>
+    </div>
+    <div class="sr-scroll"><div class="sr-inner" id="srBody"></div></div>
   </div>
 
   <!-- THE RECORD -->
@@ -1323,7 +1438,7 @@ const RACES = [
     {name:'Released',             verse:'Go, and the Lord be with you.',                                                                                   ref:'1 Samuel 17:37'},
   ]},
   { name:'Journeyman', raceNum:'II', xpPerRank:1750, ranks:[
-    {name:'On the Road',               verse:'A man was going down from Jerusalem to Jericho, and he fell among robbers.',                                 ref:'Luke 10:30'},
+    {name:'On the Road',               verse:'But the path of the righteous is as the shining light, going on and brightening until the day be fully come.', ref:'Proverbs 4:18'},
     {name:'No Bag for the Journey',    verse:'Take nothing for your journey, no staff, nor bag, nor bread, nor money.',                                    ref:'Luke 9:3'},
     {name:'Tested in the Wilderness',  verse:'Jesus was led up by the Spirit into the wilderness to be tempted by the devil.',                             ref:'Matthew 4:1'},
     {name:'Bread in the Desert',       verse:'Man shall not live by bread alone, but by every word that comes from the mouth of God.',                     ref:'Matthew 4:4'},
@@ -1647,8 +1762,331 @@ const DEFAULT_STATE = {
   earnedTitles:[], equippedTitle:null, completedRites:{}, riteTaskCounts:{}, taskLog:[], highestRankXP:0,
   playerRace:null, raceTier:0, raceLockedIn:false, pendingRaceSelect:false,
   yesterdayFullCompletion:false, dataUpdatedAt:0,
+  grace:{active:false, startedDate:null},
+  scripture:{lastPlayedDate:null, bestStreak:0, pool2Unlocked:false, practiceStreak:0},
 };
 let state = {...DEFAULT_STATE};
+
+// ══════════════════════════════════════════════════════════════
+// SCRIPTURE RECALL — fill-in-the-blank minigame (daily run + practice)
+// ══════════════════════════════════════════════════════════════
+const VERSE_POOL_1=[
+  ["Genesis",1,1,1],
+  ["Genesis",1,27,27],
+  ["Genesis",50,20,20],
+  ["Exodus",14,14,14],
+  ["Numbers",6,24,26],
+  ["Deuteronomy",6,5,5],
+  ["Deuteronomy",31,6,6],
+  ["Joshua",1,9,9],
+  ["Joshua",24,15,15],
+  ["1 Samuel",16,7,7],
+  ["2 Chronicles",7,14,14],
+  ["Nehemiah",8,10,10],
+  ["Job",19,25,25],
+  ["Psalms",1,1,2],
+  ["Psalms",19,14,14],
+  ["Psalms",23,1,1],
+  ["Psalms",23,4,4],
+  ["Psalms",27,1,1],
+  ["Psalms",34,8,8],
+  ["Psalms",34,18,18],
+  ["Psalms",37,4,4],
+  ["Psalms",46,1,1],
+  ["Psalms",46,10,10],
+  ["Psalms",51,10,10],
+  ["Psalms",91,1,2],
+  ["Psalms",103,12,12],
+  ["Psalms",118,24,24],
+  ["Psalms",119,11,11],
+  ["Psalms",119,105,105],
+  ["Psalms",121,1,2],
+  ["Psalms",139,14,14],
+  ["Proverbs",3,5,6],
+  ["Proverbs",4,23,23],
+  ["Proverbs",16,3,3],
+  ["Proverbs",18,10,10],
+  ["Proverbs",27,17,17],
+  ["Ecclesiastes",3,1,1],
+  ["Isaiah",9,6,6],
+  ["Isaiah",26,3,3],
+  ["Isaiah",40,31,31],
+  ["Isaiah",41,10,10],
+  ["Isaiah",53,5,5],
+  ["Isaiah",55,8,9],
+  ["Jeremiah",29,11,11],
+  ["Lamentations",3,22,23],
+  ["Ezekiel",36,26,26],
+  ["Micah",6,8,8],
+  ["Zephaniah",3,17,17],
+  ["Matthew",5,16,16],
+  ["Matthew",6,33,33],
+  ["Matthew",7,7,7],
+  ["Matthew",11,28,28],
+  ["Matthew",22,37,39],
+  ["Matthew",28,19,20],
+  ["Mark",10,45,45],
+  ["Luke",6,31,31],
+  ["Luke",9,23,23],
+  ["John",1,1,1],
+  ["John",1,14,14],
+  ["John",3,16,16],
+  ["John",8,32,32],
+  ["John",10,10,10],
+  ["John",11,25,25],
+  ["John",13,34,35],
+  ["John",14,6,6],
+  ["John",14,27,27],
+  ["John",15,5,5],
+  ["John",15,13,13],
+  ["John",16,33,33],
+  ["Acts",1,8,8],
+  ["Romans",3,23,23],
+  ["Romans",5,8,8],
+  ["Romans",6,23,23],
+  ["Romans",8,1,1],
+  ["Romans",8,28,28],
+  ["Romans",8,38,39],
+  ["Romans",10,9,9],
+  ["Romans",12,1,1],
+  ["Romans",12,2,2],
+  ["1 Corinthians",10,13,13],
+  ["1 Corinthians",13,4,7],
+  ["2 Corinthians",5,17,17],
+  ["2 Corinthians",12,9,9],
+  ["Galatians",2,20,20],
+  ["Galatians",5,22,23],
+  ["Ephesians",2,8,9],
+  ["Ephesians",6,11,11],
+  ["Philippians",4,6,7],
+  ["Philippians",4,13,13],
+  ["Colossians",3,23,23],
+  ["2 Timothy",1,7,7],
+  ["2 Timothy",3,16,16],
+  ["Hebrews",4,12,12],
+  ["Hebrews",11,1,1],
+  ["Hebrews",12,1,2],
+  ["James",1,2,3],
+  ["1 Peter",5,7,7],
+  ["1 John",1,9,9],
+  ["1 John",4,19,19],
+  ["Revelation",21,4,4]
+];
+
+const VERSE_POOL_2_EXTRA=[
+  ["Genesis",16,13,13],
+  ["Genesis",28,16,16],
+  ["Genesis",32,26,26],
+  ["Exodus",31,3,3],
+  ["Exodus",33,14,14],
+  ["Leviticus",19,32,32],
+  ["Leviticus",26,12,12],
+  ["Numbers",14,18,18],
+  ["Numbers",23,19,19],
+  ["Deuteronomy",8,3,3],
+  ["Deuteronomy",29,29,29],
+  ["Deuteronomy",32,4,4],
+  ["Deuteronomy",33,27,27],
+  ["Joshua",21,45,45],
+  ["Judges",6,12,12],
+  ["Ruth",2,12,12],
+  ["1 Samuel",2,2,2],
+  ["1 Samuel",12,24,24],
+  ["1 Samuel",15,22,22],
+  ["2 Samuel",22,31,31],
+  ["2 Samuel",24,24,24],
+  ["1 Kings",8,27,27],
+  ["1 Kings",19,12,12],
+  ["2 Kings",6,16,16],
+  ["1 Chronicles",28,20,20],
+  ["1 Chronicles",29,14,14],
+  ["2 Chronicles",16,9,9],
+  ["2 Chronicles",20,12,12],
+  ["Ezra",7,10,10],
+  ["Nehemiah",4,14,14],
+  ["Job",13,15,15],
+  ["Job",23,10,10],
+  ["Job",42,5,5],
+  ["Psalms",16,11,11],
+  ["Psalms",30,5,5],
+  ["Psalms",56,8,8],
+  ["Psalms",62,5,6],
+  ["Psalms",68,6,6],
+  ["Psalms",73,26,26],
+  ["Psalms",84,10,10],
+  ["Psalms",90,17,17],
+  ["Psalms",94,19,19],
+  ["Psalms",126,5,6],
+  ["Psalms",127,1,1],
+  ["Psalms",130,5,6],
+  ["Psalms",138,8,8],
+  ["Psalms",147,3,3],
+  ["Proverbs",11,25,25],
+  ["Proverbs",14,4,4],
+  ["Proverbs",20,5,5],
+  ["Proverbs",24,16,16],
+  ["Proverbs",25,11,11],
+  ["Proverbs",30,8,9],
+  ["Ecclesiastes",7,8,8],
+  ["Ecclesiastes",11,4,4],
+  ["Song of Solomon",8,7,7],
+  ["Isaiah",30,15,15],
+  ["Isaiah",32,17,17],
+  ["Isaiah",42,3,3],
+  ["Isaiah",45,3,3],
+  ["Isaiah",49,15,16],
+  ["Isaiah",64,8,8],
+  ["Jeremiah",6,16,16],
+  ["Jeremiah",17,7,8],
+  ["Jeremiah",20,9,9],
+  ["Ezekiel",22,30,30],
+  ["Daniel",3,17,18],
+  ["Hosea",6,3,3],
+  ["Hosea",10,12,12],
+  ["Joel",2,25,25],
+  ["Amos",5,24,24],
+  ["Jonah",2,8,8],
+  ["Micah",7,8,8],
+  ["Nahum",1,7,7],
+  ["Habakkuk",3,17,18],
+  ["Haggai",2,9,9],
+  ["Zechariah",4,10,10],
+  ["Malachi",3,16,16],
+  ["Matthew",13,44,44],
+  ["Mark",9,24,24],
+  ["Luke",12,32,32],
+  ["Luke",17,10,10],
+  ["John",6,68,68],
+  ["John",21,25,25],
+  ["Acts",17,26,27],
+  ["Acts",20,24,24],
+  ["Romans",11,33,33],
+  ["1 Corinthians",15,58,58],
+  ["2 Corinthians",4,7,7],
+  ["Galatians",6,9,9],
+  ["Ephesians",3,20,20],
+  ["Colossians",2,14,14],
+  ["1 Thessalonians",4,11,11],
+  ["2 Thessalonians",3,5,5],
+  ["Titus",3,4,5],
+  ["Philemon",1,6,6],
+  ["Hebrews",6,10,10],
+  ["James",3,18,18],
+  ["Jude",1,24,25],
+  ["Revelation",2,17,17]
+];
+
+const SR_MAX_BLANKS = 6;      // hard cap on blanks per verse screen
+const SR_BLANK_FRAC = 0.25;   // target ~25% of words
+const SR_DAILY_PENALTY_CAP = 3; // daily run ends after this many misses
+const SR_UNLOCK_STREAK = 50;  // flawless practice streak that unlocks pool 2 app-wide
+
+// Systematic archaic/translation normalization so players on other translations aren't walled out.
+// Every answer and every typed guess is reduced through this before comparison.
+const SR_SYNONYMS = {
+  jehovah:'lord', yahweh:'lord', lord:'lord',
+  thou:'you', thee:'you', thy:'your', thine:'your', ye:'you', you:'you', your:'your',
+  art:'are', hast:'have', hath:'has', doth:'does', dost:'do',
+  shalt:'shall', wilt:'will', canst:'can', mayest:'may',
+  saith:'says', said:'said', cometh:'comes', goeth:'goes', liveth:'lives',
+  seeth:'sees', knoweth:'knows', loveth:'loves', giveth:'gives', maketh:'makes',
+  unto:'to', upon:'on', therefore:'so',
+  whosoever:'whoever', whatsoever:'whatever',
+  man:'man', men:'men', // keep as-is anchors
+};
+
+// Reduce a word to its comparison key: lowercase, strip non-letters, then map through synonyms.
+function srKey(word){
+  let w = (word||'').toLowerCase().replace(/[^a-z]/g,'');
+  if(SR_SYNONYMS[w]) w = SR_SYNONYMS[w];
+  return w;
+}
+
+// one-character-off tolerance (handles shew/show, archaic endings, minor typos)
+function srWithinOne(a, b){
+  if(a === b) return true;
+  const la=a.length, lb=b.length;
+  if(Math.abs(la-lb) > 1) return false;
+  // count edit distance up to 2
+  let i=0, j=0, edits=0;
+  while(i<la && j<lb){
+    if(a[i]===b[j]){ i++; j++; continue; }
+    edits++; if(edits>1) return false;
+    if(la>lb) i++;
+    else if(lb>la) j++;
+    else { i++; j++; }
+  }
+  edits += (la-i) + (lb-j);
+  return edits<=1;
+}
+
+function srCheckAnswer(correctRaw, typedRaw){
+  const c = srKey(correctRaw);
+  const t = srKey(typedRaw);
+  if(!t) return false;
+  if(c === t) return true;
+  return srWithinOne(c, t);
+}
+
+// Resolve a reference [book, chapter, vStart, vEnd] to clean verse text from darby.js.
+function srBibleIndex(){
+  if(srBibleIndex._i) return srBibleIndex._i;
+  const i = {};
+  const src = (window.DARBY_BIBLE || []);
+  src.forEach(ch => { i[ch.b + '|' + ch.c] = {}; ch.v.forEach(v => i[ch.b + '|' + ch.c][v[0]] = v[1]); });
+  srBibleIndex._i = i;
+  return i;
+}
+function srResolveBook(book, chapter, idx){
+  if(idx[book + '|' + chapter]) return book;
+  if(book === 'Psalms' && idx['Psalm|' + chapter]) return 'Psalm';
+  return book;
+}
+function srVerseText(ref){
+  const [book, ch, vs, ve] = ref;
+  const idx = srBibleIndex();
+  const rb = srResolveBook(book, ch, idx);
+  const d = idx[rb + '|' + ch] || {};
+  let parts = [];
+  for(let n = vs; n <= ve; n++){ if(d[n]) parts.push(d[n]); }
+  let text = parts.join(' ');
+  // strip {superscriptions} and [editorial] brackets, collapse whitespace
+  text = text.replace(/\{[^}]*\}/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+  return text;
+}
+function srRefLabel(ref){
+  const [book, ch, vs, ve] = ref;
+  return book + ' ' + ch + ':' + vs + (ve !== vs ? '-' + ve : '');
+}
+
+// Build a blanked rendering of a verse. Chooses up to SR_MAX_BLANKS words (>3 letters),
+// spread across the verse, varying per play via a seed.
+function srMakeBlanked(text, seed){
+  const words = text.split(' ');
+  const blankable = [];
+  words.forEach((w, i) => { if(w.replace(/[^A-Za-z]/g,'').length > 3) blankable.push(i); });
+  if(blankable.length === 0) return { words, blanks: [] };
+  let nBlank = Math.max(1, Math.round(words.length * SR_BLANK_FRAC));
+  nBlank = Math.min(nBlank, SR_MAX_BLANKS, blankable.length);
+  // seeded shuffle of blankable indices
+  const pool = blankable.slice();
+  let s = (seed || 0) + text.length;
+  const rand = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  for(let i = pool.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const chosen = pool.slice(0, nBlank).sort((a, b) => a - b);
+  const blanks = chosen.map(i => ({ index: i, answer: words[i].replace(/[^A-Za-z]/g,'') }));
+  return { words, blanks };
+}
+
+// ── game session state (not persisted) ──
+let srSession = null; // { mode:'daily'|'practice', pool:[refs], order:[], pos, correctCount, misses, current, flawless }
+
+function srUnlockedPool(){
+  const base = VERSE_POOL_1.slice();
+  if(state.scripture && state.scripture.pool2Unlocked){ return base.concat(VERSE_POOL_2_EXTRA); }
+  return base;
+}
+
 let currentTaskType = 'onetime';
 let failedTaskQueue = [];
 let pendingRecreateTask = null;
@@ -1662,6 +2100,8 @@ let _suppressSync=false;
 function load(){
   const raw=localStorage.getItem('rd_state_v2');
   if(raw){try{state={...DEFAULT_STATE,...JSON.parse(raw)};}catch(e){}}
+  if(!state.grace) state.grace={active:false, startedDate:null};
+  if(!state.scripture) state.scripture={lastPlayedDate:null, bestStreak:0, pool2Unlocked:false, practiceStreak:0};
   if(!state.habits||state.habits.length===0){
     state.habits=[
       {id:uid(),name:'Exercised',                     category:'Physical',  difficulty:'Severe', streak:0},
@@ -1790,12 +2230,115 @@ function uid(){return Math.random().toString(36).slice(2,9);}
 function todayStr(){return new Date().toLocaleDateString('en-CA');}
 
 // ══════════════════════════════════════════
+// GRACE — user-activated pause for busy or difficult seasons
+// ══════════════════════════════════════════
+function graceActive(){ return !!(state.grace && state.grace.active); }
+
+function openGraceIntro(){
+  const menu=document.getElementById('headerMenuPanel');
+  if(menu) menu.classList.remove('open');
+  document.getElementById('graceIntroScreen').classList.add('open');
+}
+function closeGraceIntro(){
+  document.getElementById('graceIntroScreen').classList.remove('open');
+}
+function activateGrace(){
+  if(!state.grace) state.grace={active:false,startedDate:null};
+  state.grace.active=true;
+  state.grace.startedDate=todayStr();
+  save();
+  closeGraceIntro();
+  render();
+}
+function endGrace(){
+  if(!state.grace) state.grace={active:false,startedDate:null};
+  state.grace.active=false;
+  state.grace.startedDate=null;
+  save();
+  render();
+}
+function syncGracePanel(){
+  const on=graceActive();
+  const panel=document.getElementById('gracePanel');
+  if(panel) panel.style.display = on ? 'flex' : 'none';
+  // These three are unconditionally visible except during Grace — safe to force either way.
+  ['scriptureCardBlock','todaysProgressBlock','dailyHabitsBlock','penaltiesBlock'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display = on ? 'none' : '';
+  });
+  // These three have their own conditional visibility logic that already ran earlier in
+  // this same render() pass. Only force them hidden during Grace; when Grace is off, leave
+  // whatever their own logic decided — don't blindly re-show something that should stay hidden.
+  if(on){
+    ['vigilJoinPrompt','vigilTaskSection','inscriptionTaskBlock'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el) el.style.display='none';
+    });
+  }
+}
+
+// Processes ONE calendar day's rollover. isRealDay=true for the actual most-recent day
+// (evaluated from live state.today / routine steps); isRealDay=false for a synthetic
+// "gap" day where the app was simply closed — nothing was clicked, so it's an honest miss.
+// Returns whether this day counted as productive (habitsDone>0), for the overall streak.
+function processOneDayRollover(dateStr, isRealDay){
+  if(graceActive()){
+    state.history.unshift({date:dateStr, graced:true});
+    if(state.history.length>3650) state.history=state.history.slice(0,3650); // ~10yr safety cap
+    if(isRealDay){
+      state.habits.forEach(h=>{
+        if(h.type==='routine' && Array.isArray(h.steps)){ h.steps.forEach(s=>s.done=false); }
+      });
+    }
+    return true; // graced days never break a streak
+  }
+  const habitDoneForConsecrated=(h)=>{
+    if(!isRealDay) return false; // gap day: app was closed, nothing was done
+    if(h.type==='routine') return routineAnyDone(h); // Option C: any step = kept
+    return !!state.today[h.id];
+  };
+  const habitsDone=state.habits.filter(habitDoneForConsecrated).length;
+  if(isRealDay) state.yesterdayFullCompletion=(habitsDone===state.habits.length&&state.habits.length>0);
+  const xpEarned = isRealDay ? state.habits.filter(h=>state.today[h.id]).reduce((s,h)=>s+habitStreakXP(h),0) : 0;
+  const penaltyLost = isRealDay ? state.penalties.filter(p=>state.today[p.id]).reduce((s,p)=>s+p.xp,0) : 0;
+  const penaltyLogged = isRealDay ? state.penalties.some(p=>state.today[p.id]) : false;
+  state.history.unshift({date:dateStr,completed:habitsDone,total:state.habits.length,xpEarned:xpEarned-penaltyLost,penaltyLogged});
+  if(state.history.length>3650) state.history=state.history.slice(0,3650); // ~10yr safety cap
+  // Per-habit streak update: increment if completed that day, reset if missed
+  state.habits.forEach(h=>{
+    const kept = isRealDay ? (h.type==='routine' ? routineAnyDone(h) : state.today[h.id]) : false;
+    if(kept) h.streak=Math.min((h.streak||0)+1, 3);
+    else h.streak=0;
+    if(isRealDay && h.type==='routine' && Array.isArray(h.steps)){ h.steps.forEach(s=>s.done=false); }
+  });
+  // Penalty streak update: increment if checked that day, reset if clean
+  state.penalties.forEach(p=>{
+    const kept = isRealDay ? state.today[p.id] : false;
+    if(kept) p.pStreak=Math.min((p.pStreak||0)+1, 2);
+    else p.pStreak=0;
+  });
+  // Race habit streaks
+  const _race=getPlayerRace();
+  if(_race){
+    const _tier=state.raceTier||1;
+    for(let i=0;i<_tier;i++){
+      const rhId='race_'+_race.id+'_'+i;
+      const sKey='raceHabitStreak_'+_race.id+'_'+i;
+      const kept = isRealDay ? state.today[rhId] : false;
+      if(kept) state[sKey]=Math.min((state[sKey]||0)+1, 3);
+      else state[sKey]=0;
+    }
+  }
+  return habitsDone>0;
+}
+
+// ══════════════════════════════════════════
 // DAY RESET
 // ══════════════════════════════════════════
 function checkDayReset(){
   const today=todayStr();
   if(state.lastDate && state.lastDate!==today){
-    // Check for expired timed tasks
+    // Check for expired timed tasks — time keeps moving even during Grace
     const todayDate=new Date(today+'T00:00:00');
     state.tasks.forEach(t=>{
       if(t.type==='timed' && !state.today[t.id] && t.deadline){
@@ -1812,43 +2355,22 @@ function checkDayReset(){
       return new Date(today+'T00:00:00')<=dl;
     });
 
-    const habitDoneForConsecrated=(h)=>{
-      if(h.type==='routine') return routineAnyDone(h); // Option C: any step = kept
-      return !!state.today[h.id];
-    };
-    const habitsDone=state.habits.filter(habitDoneForConsecrated).length;
-    state.yesterdayFullCompletion=(habitsDone===state.habits.length&&state.habits.length>0);
-    const xpEarned=state.habits.filter(h=>state.today[h.id]).reduce((s,h)=>s+habitStreakXP(h),0);
-    const penaltyLost=state.penalties.filter(p=>state.today[p.id]).reduce((s,p)=>s+p.xp,0);
-    state.history.unshift({date:state.lastDate,completed:habitsDone,total:state.habits.length,xpEarned:xpEarned-penaltyLost});
-    if(state.history.length>14) state.history=state.history.slice(0,14);
-    // Per-habit streak update: increment if completed yesterday, reset if missed
-    state.habits.forEach(h=>{
-      const kept = h.type==='routine' ? routineAnyDone(h) : state.today[h.id];
-      if(kept) h.streak=Math.min((h.streak||0)+1, 3);
-      else h.streak=0;
-      // Reset routine steps for the new day
-      if(h.type==='routine' && Array.isArray(h.steps)){ h.steps.forEach(s=>s.done=false); }
-    });
-    // Penalty streak update: increment if checked yesterday, reset if clean
-    state.penalties.forEach(p=>{
-      if(state.today[p.id]) p.pStreak=Math.min((p.pStreak||0)+1, 2);
-      else p.pStreak=0;
-    });
-    // Race habit streaks
-    const _race=getPlayerRace();
-    if(_race){
-      const _tier=state.raceTier||1;
-      for(let i=0;i<_tier;i++){
-        const rhId='race_'+_race.id+'_'+i;
-        const sKey='raceHabitStreak_'+_race.id+'_'+i;
-        if(state.today[rhId]) state[sKey]=Math.min((state[sKey]||0)+1, 3);
-        else state[sKey]=0;
-      }
+    // Process EVERY calendar day between state.lastDate and today — not just one jump.
+    // If the app was closed for several days, each of those days gets its own honest
+    // history entry instead of silently vanishing from the record.
+    let cursorDate=state.lastDate;
+    let isFirstDay=true;
+    let lastDayProductive=false;
+    while(cursorDate!==today){
+      lastDayProductive=processOneDayRollover(cursorDate, isFirstDay);
+      const dObj=new Date(cursorDate+'T00:00:00');
+      dObj.setDate(dObj.getDate()+1);
+      cursorDate=dObj.toLocaleDateString('en-CA');
+      isFirstDay=false;
     }
-    const yesterday=new Date(); yesterday.setDate(yesterday.getDate()-1);
-    if(state.lastDate===yesterday.toLocaleDateString('en-CA')&&habitsDone>0) state.streak++;
-    else if(state.lastDate!==yesterday.toLocaleDateString('en-CA')) state.streak=0;
+    // Overall day-streak: continues only if the day right before today was productive.
+    if(lastDayProductive) state.streak++;
+    else state.streak=0;
     state.today={};
     state.todayTasksCompleted=0;
   }
@@ -1864,8 +2386,7 @@ function switchTab(name,btn){
   document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   btn.classList.add('active');
-  _currentTabName=name;
-  if(ambientOn()) playDrone(name);
+  if(typeof maybeShowTabIntro==='function') setTimeout(()=>maybeShowTabIntro(name), 220);
 }
 
 // ══════════════════════════════════════════
@@ -1915,6 +2436,7 @@ function dismissVerse(){
   document.getElementById('verseSplash').classList.remove('open');
   if(_splashContext==='daily') processFailedTaskQueue();
   _splashContext='daily';
+  if(typeof maybeStartTodayTour==='function') setTimeout(maybeStartTodayTour, 350);
 }
 function setSplashButton(){
   const btn=document.querySelector('#verseSplash .fs-btn');
@@ -2072,6 +2594,8 @@ function render(){
   renderVigilJoinPrompt();
   renderVigilTaskSection();
   renderWrestleHabit();
+  renderScriptureCard();
+  syncGracePanel();
 }
 
 function renderRaceHabitsSection(){
@@ -2081,7 +2605,13 @@ function renderRaceHabitsSection(){
   if(!section||!list) return;
   const raceHabits=getRaceHabits();
   const race=getPlayerRace();
-  if(raceHabits.length===0||!race){ section.style.display='none'; return; }
+  if(raceHabits.length===0||!race){
+    // Keep the section visible with a placeholder so the slot is understood before a Calling exists.
+    section.style.display='block';
+    if(title) title.textContent='Calling';
+    list.innerHTML='<div class="race-none-card">No calling chosen yet. Your calling will be chosen at your first rank.</div>';
+    return;
+  }
   section.style.display='block';
   title.textContent=race.name;
   list.innerHTML='';
@@ -2342,19 +2872,120 @@ function toggleLadder(){
   }
 }
 
-function renderHistory(){
-  const histList=document.getElementById('historyList');
-  if(!state.history||state.history.length===0){ histList.innerHTML=`<div class="empty-state" style="padding:16px 20px;"><strong>No History Yet</strong></div>`; return; }
-  histList.innerHTML='';
-  for(const day of state.history.slice(0,7)){
+// ══════════════════════════════════════════
+// MONTHLY HISTORY — current month as a daily list, past months collapse
+// into a real-calendar heatmap (4 tiers: empty + 3 gradual gold shades),
+// with a distinct neutral color for Grace days and a small marker for
+// days a penalty was logged.
+// ══════════════════════════════════════════
+function dayTier(pct){
+  if(pct<=0) return 0;
+  if(pct<34) return 1;
+  if(pct<67) return 2;
+  return 3;
+}
+function monthKeyOf(dateStr){ return dateStr.slice(0,7); } // 'YYYY-MM'
+function monthLabelOf(monthKey){
+  const [y,m]=monthKey.split('-').map(Number);
+  return new Date(y, m-1, 1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+function groupHistoryByMonth(){
+  const curKey=monthKeyOf(todayStr());
+  const groups={}; // monthKey -> array of day entries
+  (state.history||[]).forEach(d=>{
+    if(!d.date) return;
+    const k=monthKeyOf(d.date);
+    groups[k]=groups[k]||[];
+    groups[k].push(d);
+  });
+  // Sort each month's days by actual date value, ascending (oldest first). Never rely on
+  // state.history's insertion order alone — it isn't guaranteed to always be strictly
+  // chronological (e.g. during testing, or any future edge case).
+  Object.keys(groups).forEach(k=>{
+    groups[k].sort((a,b)=> a.date<b.date?-1:(a.date>b.date?1:0));
+  });
+  const keys=Object.keys(groups).sort().reverse(); // most recent month first
+  return {curKey, groups, keys};
+}
+function monthAggregatePct(days){
+  let sum=0, counted=0;
+  days.forEach(d=>{
+    if(d.graced) return; // excluded, same as Consecrated's own math
+    if(d.total>0){ sum+=(d.completed/d.total)*100; counted++; }
+  });
+  return counted>0 ? Math.round(sum/counted) : null;
+}
+function buildMonthHeatmapGrid(monthKey, days){
+  const [y,m]=monthKey.split('-').map(Number);
+  const byDate={};
+  days.forEach(d=>{ byDate[d.date]=d; });
+  const firstOfMonth=new Date(y, m-1, 1);
+  const daysInMonth=new Date(y, m, 0).getDate();
+  const startWeekday=firstOfMonth.getDay(); // 0=Sun
+  let html='<div class="heatmap-grid">';
+  ['S','M','T','W','T','F','S'].forEach(l=>{ html+=`<div class="heatmap-wd">${l}</div>`; });
+  for(let i=0;i<startWeekday;i++){ html+='<div class="heatmap-cell empty-pad"></div>'; }
+  for(let day=1;day<=daysInMonth;day++){
+    const dateStr=`${y}-${String(m).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const entry=byDate[dateStr];
+    let cls='heatmap-cell tier-0';
+    if(entry){
+      if(entry.graced) cls='heatmap-cell tier-grace';
+      else if(entry.total>0){ cls=`heatmap-cell tier-${dayTier((entry.completed/entry.total)*100)}`; }
+    }
+    const dot = entry && entry.penaltyLogged ? '<span class="heatmap-penalty-dot"></span>' : '';
+    html+=`<div class="${cls}">${day}${dot}</div>`;
+  }
+  html+='</div>';
+  return html;
+}
+function toggleMonthExpanded(monthKey){
+  if(!state._expandedMonths) state._expandedMonths={};
+  state._expandedMonths[monthKey]=!state._expandedMonths[monthKey];
+  save(); render();
+}
+function buildDailyListHTML(days){
+  let html='';
+  for(const day of days){
+    if(day.graced){
+      const dateObj=new Date(day.date+'T12:00:00');
+      const dateStr=dateObj.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+      html+=`<div class="history-day"><div class="history-date">${dateStr}</div><div class="history-bar-wrap"><div class="history-bar tier-grace-bar" style="width:100%"></div></div><div class="history-xp" style="color:var(--text-dim);">Grace</div></div>`;
+      continue;
+    }
     const pct=day.total===0?0:Math.round((day.completed/day.total)*100);
     const dateObj=new Date(day.date+'T12:00:00');
     const dateStr=dateObj.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    const d=document.createElement('div');
-    d.className='history-day';
-    d.innerHTML=`<div class="history-date">${dateStr}</div><div class="history-bar-wrap"><div class="history-bar" style="width:${pct}%"></div></div><div class="history-xp">${day.xpEarned>=0?'+':''}${day.xpEarned} XP</div>`;
-    histList.appendChild(d);
+    const dot=day.penaltyLogged?' <span class="heatmap-penalty-dot" style="position:static;display:inline-block;margin-left:5px;"></span>':'';
+    html+=`<div class="history-day"><div class="history-date">${dateStr}${dot}</div><div class="history-bar-wrap"><div class="history-bar" style="width:${pct}%"></div></div><div class="history-xp">${day.xpEarned>=0?'+':''}${day.xpEarned} XP</div></div>`;
   }
+  return html;
+}
+function renderHistory(){
+  const histList=document.getElementById('historyList');
+  if(!state.history||state.history.length===0){ histList.innerHTML=`<div class="empty-state" style="padding:16px 20px;"><strong>No History Yet</strong></div>`; return; }
+  const {curKey, groups, keys}=groupHistoryByMonth();
+  let html='';
+  // Current month: existing daily-list style, most recent first
+  if(groups[curKey]){
+    html+=buildDailyListHTML([...groups[curKey]].reverse());
+  }
+  // Past months: collapsed rows with heatmap + aggregate, expandable
+  const pastKeys=keys.filter(k=>k!==curKey);
+  for(const k of pastKeys){
+    const days=groups[k];
+    const pct=monthAggregatePct(days);
+    const expanded=!!(state._expandedMonths && state._expandedMonths[k]);
+    html+=`<div class="month-row">
+      <button class="month-row-head" onclick="toggleMonthExpanded('${k}')">
+        <span class="month-row-label">${monthLabelOf(k)}</span>
+        <span class="month-row-right">${pct===null?'—':pct+'%'} <span class="month-row-arrow">${expanded?'\u25be':'\u25b8'}</span></span>
+      </button>
+      ${pct!==null?`<div class="month-row-bar-track"><div class="month-row-bar-fill" style="width:${pct}%"></div></div>`:''}
+      ${expanded?`<div class="month-row-detail">${buildMonthHeatmapGrid(k,days)}<div class="month-row-daylist">${buildDailyListHTML(days)}</div></div>`:''}
+    </div>`;
+  }
+  histList.innerHTML=html;
 }
 
 function renderRewards(){
@@ -2606,7 +3237,7 @@ function showRankUp(rank,bonusPts,isRaceChange){
       <div class="ru-race-unlock ru-a0">New Class Unlocked</div>
       <div class="ru-race-big ru-a0" style="text-shadow:0 0 30px rgba(201,168,76,0.6),0 0 60px rgba(201,168,76,0.3);">${rank.raceName}</div>
       <div class="ru-divider ru-a1"></div>
-      <div class="ru-eyebrow ru-a1">Calling ${rank.raceNum} — Rank I</div>
+      <div class="ru-eyebrow ru-a1">Class ${rank.raceNum} — Rank I</div>
       <div class="ru-rank ru-a2">${rank.rankName}</div>
       <div class="ru-verse ru-a3">"${rank.verse}"</div>
       <div class="ru-ref ru-a3">${rank.ref}</div>
@@ -2615,7 +3246,7 @@ function showRankUp(rank,bonusPts,isRaceChange){
   } else {
     inner.innerHTML=`
       <div class="ru-eyebrow ru-a0">Rank Achieved</div>
-      <div class="ru-eyebrow ru-a0" style="margin-bottom:10px;">Calling ${rank.raceNum} — ${rank.raceName}</div>
+      <div class="ru-eyebrow ru-a0" style="margin-bottom:10px;">Class ${rank.raceNum} — ${rank.raceName}</div>
       <div class="ru-rank ru-a1">${rank.rankName}</div>
       <div class="ru-verse ru-a2">"${rank.verse}"</div>
       <div class="ru-ref ru-a2">${rank.ref}</div>
@@ -2644,13 +3275,19 @@ function dismissRankUp(){
   screen.style.transition='opacity 0.4s ease'; screen.style.opacity='0';
   setTimeout(()=>{
     screen.classList.remove('show'); screen.style.opacity=''; screen.style.transition='';
-    if(state.pendingRaceSelect){
-      if(state.playerRace===null||state.playerRace===undefined){
-        setTimeout(()=>showRaceSelectScreen(false),300);
-      } else {
-        setTimeout(()=>showRaceChangePrompt(),300);
+    const proceed=()=>{
+      if(state.pendingRaceSelect){
+        if(state.playerRace===null||state.playerRace===undefined){
+          setTimeout(()=>showRaceSelectScreen(false),300);
+        } else {
+          setTimeout(()=>showRaceChangePrompt(),300);
+        }
       }
-    }
+    };
+    // One-time explainer after the first rank-up; it chains into the Calling flow when there is one.
+    if(typeof maybeShowRankUpIntro==='function'){
+      maybeShowRankUpIntro(!!state.pendingRaceSelect, proceed);
+    } else { proceed(); }
   },420);
 }
 
@@ -2939,17 +3576,6 @@ function getActiveRite(raceIndex){
   return null;
 }
 
-function getRiteStatus(r){
-  const today=new Date(todayStr()+'T00:00:00');
-  const year=today.getFullYear();
-  const start=new Date(year+'-'+r.start+'T00:00:00');
-  const end=new Date(year+'-'+r.end+'T00:00:00');
-  if(state.completedRites&&state.completedRites[r.id]) return 'done';
-  if(today<start) return 'upcoming';
-  if(today>end) return 'upcoming';
-  return 'running';
-}
-
 function completeRite(riteId){
   SFX.riteComplete();
   const rite=RITE_DATA.find(r=>r.id===riteId);
@@ -2986,12 +3612,6 @@ function completeRite(riteId){
   document.getElementById('riteCompleteScreen').classList.add('open');
 }
 function dismissRiteComplete(){document.getElementById('riteCompleteScreen').classList.remove('open');}
-
-function toggleRiteChallenge(btn){
-  const ch=btn.nextElementSibling;
-  ch.classList.toggle('open');
-  btn.textContent=ch.classList.contains('open')?'Hide Challenge':'Show Challenge';
-}
 
 function getNextUpcomingRite(){
   const today=new Date(todayStr()+'T00:00:00');
@@ -3086,10 +3706,11 @@ function buildSummerForgeCard(rite,rank,daysLeft,startFmt,endFmt){
     const isDone=i<done;
     const isActive=i===done;
     const state_cls=isDone?'done':(isActive?'active':'locked');
-    weeksHtml+=`<button class="forge-week ${state_cls}" ${isActive?'':'disabled'} onclick="completeForgeWeek(${i})">
+    weeksHtml+=`<div class="forge-week ${state_cls}">
       <span class="forge-week-check">${isDone?'\u2713':(i+1)}</span>
       <span class="forge-week-text">Fast one meal this week<span class="forge-week-num">Week ${i+1} of ${SUMMER_FORGE_WEEKS}</span></span>
-    </button>`;
+      ${isActive?`<button class="forge-week-complete-btn" onclick="completeForgeWeek(${i})">Complete</button>`:''}
+    </div>`;
   }
   div.innerHTML=`
     <div class="rite-header">
@@ -3209,89 +3830,6 @@ function getRiteGate(rite, raceIndex){
   if(!rite.completionGates) return 99;
   return rite.completionGates[Math.min(raceIndex, rite.completionGates.length-1)];
 }
-
-function renderRiteDisciplines(){
-  const rank=getCurrentRank(state.totalXP);
-  const rite=getActiveRite(rank.raceIndex);
-  const section=document.getElementById('riteDisciplinesSection');
-  const list=document.getElementById('riteDisciplinesList');
-  const header=document.getElementById('riteDisciplinesHeader');
-  if(!section||!list||!header) return;
-
-  if(!rite||!rite.riteTasks||(state.completedRites&&state.completedRites[rite.id])){
-    section.style.display='none';
-    return;
-  }
-
-  section.style.display='block';
-  const gate=getRiteGate(rite, rank.raceIndex);
-  const count=getRiteTaskCount(rite.id);
-  const canComplete=count>=gate;
-  header.innerHTML=`
-    <div class="section-title" style="color:#4a7aaa;">${rite.name}</div>
-    <div style="font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.08em;color:${canComplete?'var(--copper)':'#3a5060'};text-transform:uppercase;">${count}/${gate}</div>
-  `;
-
-  list.innerHTML='';
-  for(const rt of rite.riteTasks){
-    const rtId='rite_'+rite.id+'_'+rt.name.replace(/\s/g,'_');
-    const done=!!state.today[rtId];
-    const div=document.createElement('div');
-    div.className='habit-item rite-task'+(done?' done':'');
-    div.innerHTML=`
-      <div class="habit-check">${done?'✓':''}</div>
-      <div class="habit-info">
-        <div class="habit-name">${rt.name}</div>
-        <div class="habit-meta">${rite.discipline}</div>
-      </div>
-      <div class="habit-xp">+${rt.xp} XP</div>`;
-    if(!done){
-      div.addEventListener('click',()=>{
-        state.today[rtId]=true;
-        state.totalXP+=rt.xp;
-        if(!state.riteTaskCounts) state.riteTaskCounts={};
-  if(!state.taskLog) state.taskLog=[];
-  if(state.playerRace===undefined) state.playerRace=null;
-  if(state.raceTier===undefined) state.raceTier=0;
-  if(state.raceLockedIn===undefined) state.raceLockedIn=false;
-  if(state.pendingRaceSelect===undefined) state.pendingRaceSelect=false;
-  // Auto-migrate: add any missing deadly sins without removing custom penalties
-  const DEADLY_SINS = ['Acted from pride','Acted in greed','Gave in to lust','Indulged in envy','Indulged gluttony','Acted in wrath','Indulged in sloth'];
-  const missingSins = DEADLY_SINS.filter(name=>!state.penalties.some(p=>p.name===name));
-  if(missingSins.length>0){
-    missingSins.forEach(name=>state.penalties.push({id:uid(),name,category:'Spiritual',xp:50,pStreak:0}));
-    save();
-  }
-  // Init penalty streaks
-  state.penalties.forEach(p=>{ if(p.pStreak===undefined) p.pStreak=0; });
-  // Migrate legacy habits to difficulty system
-  state.habits.forEach(h=>{
-    if(h.streak===undefined) h.streak=0;
-    if(!h.difficulty && h.xp){
-      h.difficulty = h.xp<=15?'Common':h.xp<=25?'Hard':'Severe';
-    } else if(!h.difficulty){ h.difficulty='Common'; }
-  });
-        state.riteTaskCounts[rite.id]=(state.riteTaskCounts[rite.id]||0)+1;
-        triggerXPPulse();
-        SFX.riteTask();
-        save(); render();
-      });
-    }
-    list.appendChild(div);
-  }
-
-  // Complete button — only shown when gate met
-  if(canComplete){
-    const btn=document.createElement('button');
-    btn.className='rite-complete-btn';
-    btn.style.cssText='margin:10px 0 2px;width:100%;';
-    btn.textContent='Mark Rite Complete';
-    btn.addEventListener('click',()=>completeRite(rite.id));
-    list.appendChild(btn);
-  }
-}
-
-function renderRiteTasksInHabits(){ return []; }
 
 // ══════════════════════════════════════════
 // COVENANT
@@ -3564,7 +4102,7 @@ function warmAudio(){
   _audioWarmed=true;
   startAudioKeepAlive();
   try{ const ctx=getAudioCtx(); const o=ctx.createOscillator(); const g=ctx.createGain(); g.gain.value=0; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.01); }catch(e){}
-  if(ambientOn()) playDrone(_currentTabName);
+  if(ambientOn()) playAmbientTrack();
 }
 document.addEventListener('touchstart', warmAudio, {once:false, passive:true});
 document.addEventListener('mousedown', warmAudio, {once:false, passive:true});
@@ -3584,15 +4122,11 @@ function startAudioKeepAlive(){
 function soundOn(){ return state.soundEnabled!==false; }
 
 // ══════════════════════════════════════════
-// AMBIENT SOUND — real audio track, continuous loop (test feature)
+// AMBIENT MUSIC — continuous looping background track
 // ══════════════════════════════════════════
-// A single ambient soundscape file, looping continuously regardless of tab.
-// Uses a plain <audio> element (not Web Audio buffers) since decoding a
-// multi-minute track into memory would be heavy on phones; the browser
-// streams/decodes it natively instead.
 let _ambientEl=null;
 
-function ambientOn(){ return state.ambientEnabled===true; } // opt-in; default off since this is a test feature
+function ambientOn(){ return state.ambientEnabled===true; } // opt-in; off by default
 
 function getAmbientEl(){
   if(!_ambientEl){
@@ -3611,7 +4145,6 @@ function playAmbientTrack(){
 function stopAmbientTrack(){
   const el=getAmbientEl();
   if(!el) return;
-  // Gentle fade out rather than an abrupt stop
   const steps=12, stepMs=40;
   let i=0;
   const startVol=el.volume;
@@ -3630,8 +4163,18 @@ function setAmbient(on){
   else { stopAmbientTrack(); }
 }
 
-// Tab switching no longer changes anything about the ambient track (single continuous file)
-function playDrone(tabName){ /* no-op: kept so existing calls in switchTab/warmAudio don't error */ }
+// Pressing Home backgrounds the page without unloading it, so the audio element keeps
+// playing. Pause on hide, pick back up on return.
+document.addEventListener('visibilitychange', ()=>{
+  const el=getAmbientEl();
+  if(!el) return;
+  if(document.hidden){ try{ el.pause(); }catch(e){} }
+  else if(ambientOn()){ el.play().catch(()=>{}); }
+});
+window.addEventListener('pagehide', ()=>{
+  const el=getAmbientEl();
+  if(el){ try{ el.pause(); }catch(e){} }
+});
 
 function playTone(opts){
   if(!soundOn()) return;
@@ -4100,14 +4643,6 @@ function joinVigil(yes){
   save(); render();
 }
 
-function getCycleDay(){
-  const rec=getRecord();
-  const start=new Date(rec.cycleStartDate+'T00:00:00');
-  const now=new Date(todayStr()+'T00:00:00');
-  const diffDays=Math.floor((now-start)/(1000*60*60*24));
-  return Math.min(7, Math.max(1, diffDays+1)); // 1-indexed, clamps 1-7
-}
-
 // Sum bonus % from active limited-time titles (stacks on top of race/title boosts)
 function getRecordBonus(){
   const rec=getRecord();
@@ -4117,20 +4652,6 @@ function getRecordBonus(){
 }
 
 // ── WE WHO WRESTLE ──
-function holdOn(){
-  const rec=getRecord();
-  const day=getVigilDay();
-  rec.wrestle.heldDays[day-1]=true;
-  SFX.riteTask();
-  save(); render();
-}
-
-function saveWrestleName(text){
-  const rec=getRecord();
-  rec.wrestle.whatImWrestling=text;
-  save();
-}
-
 // ── WE WHO REMEMBER ──
 function engageRemember(){
   const rec=getRecord();
@@ -4164,12 +4685,6 @@ function engageAbide(){
   save(); render();
 }
 
-function saveHarvestText(text){
-  const rec=getRecord();
-  rec.abide.harvestText=text;
-  save();
-}
-
 // ── WE WHO ARE BEING CONSECRATED (constant heartbeat) ──
 
 function consecratedTier(pct){
@@ -4195,27 +4710,33 @@ function getConsecratedHeartbeat(forMonday){
   } else {
     windowEnd=new Date(todayStr()+'T00:00:00'); // exclusive: today (today added separately below)
   }
-  let sumPct=0, counted=0;
+  let sumPct=0, counted=0, gracedDays=0;
   (state.history||[]).forEach(d=>{
     if(!d.date) return;
     const dd=new Date(d.date+'T00:00:00');
     if(dd>=monDate && dd<windowEnd){
+      if(d.graced){ gracedDays++; return; } // excluded from the percentage entirely
       sumPct += d.total>0 ? (d.completed/d.total)*100 : 0;
       counted++;
     }
   });
-  // For the live (current) week only, include today's in-progress completion as an elapsed day.
+  // For the live (current) week only, include today's in-progress completion as an elapsed day —
+  // unless Grace is active right now, in which case today doesn't get judged either.
   if(!evaluating){
-    const habitsDoneToday=state.habits.filter(h=> h.type==='routine' ? routineAnyDone(h) : state.today[h.id]).length;
-    if(state.habits.length>0){
-      sumPct += (habitsDoneToday/state.habits.length)*100;
-      counted++;
+    if(graceActive()){
+      gracedDays++;
+    } else {
+      const habitsDoneToday=state.habits.filter(h=> h.type==='routine' ? routineAnyDone(h) : state.today[h.id]).length;
+      if(state.habits.length>0){
+        sumPct += (habitsDoneToday/state.habits.length)*100;
+        counted++;
+      }
     }
   }
   const vigilDay=getVigilDay();
   const daysLeft=Math.max(0, 7-vigilDay);
   const pct = counted>0 ? Math.round(sumPct/counted) : 0;
-  return {pct, days:counted, daysLeft};
+  return {pct, days:counted, daysLeft, gracedDays};
 }
 
 // ── EVALUATION / ARCHIVE ──
@@ -4264,6 +4785,10 @@ function evaluateVigilWeek(snap){
   }
 
   // Consecrated heartbeat — points swing with tiered descriptors (no title)
+  // A week touched by Grace never counts toward Consecrated or Akrasia — it's simply skipped.
+  if(hb.gracedDays>0){
+    archiveEntry.consecrated={pct:null, points:0, descriptor:'Grace', graced:true};
+  } else {
   const consec=consecratedTier(hb.pct);
   // Track the consecutive sub-50% streak
   if(hb.pct<50){
@@ -4281,6 +4806,7 @@ function evaluateVigilWeek(snap){
   } else {
     archiveEntry.consecrated={pct:hb.pct, points:0, descriptor:consec.descriptor, akrasia:true};
   }
+  } // close graced-week else
   archiveEntry.titlesEarned=newTitles.map(t=>t.name);
 
   rec.archive.unshift(archiveEntry);
@@ -4288,11 +4814,7 @@ function evaluateVigilWeek(snap){
   rec.activeLimitedTitles=newTitles;
 }
 
-// ── TEST-ONLY: advance the cycle day without waiting ──
-
 // ── RENDER ──
-
-
 
 function renderVigilTaskSection(){
   const section=document.getElementById('vigilTaskSection');
@@ -4595,7 +5117,10 @@ function toggleHeaderMenu(){
   const p=document.getElementById('headerMenuPanel');
   if(!p) return;
   p.classList.toggle('open');
-  if(p.classList.contains('open')) syncMenuState();
+  if(p.classList.contains('open')){
+    syncMenuState();
+    if(typeof maybeShowMenuIntro==='function') setTimeout(maybeShowMenuIntro, 200);
+  }
 }
 function syncMenuState(){
   const soundOn=state.soundEnabled!==false;
@@ -4615,46 +5140,6 @@ function buzz(ms){
   if(state.hapticsEnabled!==true) return;
   try { if(navigator.vibrate) navigator.vibrate(ms); } catch(e){}
 }
-
-// ── Backup & Restore (copy/paste string) ──
-function backupState(){
-  try {
-    const json=localStorage.getItem('rd_state_v2')||JSON.stringify(state);
-    const code=btoa(unescape(encodeURIComponent(json)));
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(()=>alert('Backup code copied to clipboard. Paste it somewhere safe, then paste it into the Restore box on your new device.')).catch(()=>fallbackCopy(code));
-    } else { fallbackCopy(code); }
-  } catch(e){ alert('Backup failed: '+e.message); }
-}
-function fallbackCopy(code){
-  const ta=document.getElementById('restoreInput');
-  if(ta){ ta.value=code; ta.select(); try{document.execCommand('copy');}catch(e){} }
-  alert('Backup code placed in the box below. Copy it and save it somewhere safe.');
-}
-function restoreState(){
-  const ta=document.getElementById('restoreInput');
-  if(!ta||!ta.value.trim()){ alert('Paste a backup code first.'); return; }
-  if(!confirm('Restore will overwrite everything currently on this device. Continue?')) return;
-  try {
-    const json=decodeURIComponent(escape(atob(ta.value.trim())));
-    const parsed=JSON.parse(json); // validate
-    localStorage.setItem('rd_state_v2', json);
-    alert('Restored. The app will now reload.');
-    location.reload();
-
-
-  } catch(e){ alert('That code could not be read. Make sure you copied the whole thing.'); }
-}
-
-// ── Start Fresh ──
-function startFresh(){
-  if(!confirm('This will permanently erase all progress on this device and reset to defaults. This cannot be undone. Continue?')) return;
-  if(!confirm('Are you absolutely sure? Everything will be lost.')) return;
-  try { localStorage.removeItem('rd_state_v2'); } catch(e){}
-  location.reload();
-}
-
-
 
 // ── One-time point restoration (consecrated bug, v0.8) ──
 
@@ -4711,8 +5196,8 @@ const GUIDE_TABS = [
     "Create your own rewards \u2014 real things you'll actually give yourself \u2014 and set a point cost for each. When you've earned enough, redeem. This is the loop that ties spiritual discipline to real-life reward, so the work feels like it pays.",
     "What I want from you here: set rewards that genuinely motivate you, and actually take them when you've earned them."
   ]},
-  { name:'The Record (Vigils)', icon:'\u263c', body:[
-    "The Record is the weekly spiritual rhythm of the app. Each week, a vigil rotates in \u2014 We Who Remember, We Who Abide, or We Who Prevail \u2014 anchored to Mondays. You choose whether to join that week's vigil.",
+  { name:'Vigils', icon:'\u263c', body:[
+    "The Vigils tab is the weekly spiritual rhythm of the app. Each week, a vigil rotates in \u2014 We Who Remember, We Who Abide, or We Who Prevail \u2014 anchored to Mondays. You choose whether to join that week's vigil.",
     "We Who Are Being Consecrated runs every week underneath: it measures whether your habits kept your word, and swings your points up or down by how faithful the week was.",
     "We Who Wrestle With God is a perpetual opt-in for whatever you're contending with before God \u2014 you can hold up to three at once. It is not for everyone, and that is by design.",
     "Completing a vigil fully earns a limited-time title that carries a small XP bonus into the next week. Three weak weeks in a row brings Akrasia \u2014 the mark of weakened will \u2014 which one faithful week lifts.",
@@ -4782,12 +5267,7 @@ const DISCIPLINE_TEACHING = {
 
 function buildGuideHTML(){
   let h='';
-  // ── FOUNDATION ──
-  h+=`<div class="guide-section-label">The Foundation</div>`;
-  h+=`<div class="guide-intro">Worship is right response to God \u2014 embodied positioning before him, and upward-facing proclamation of his worth. <em>The Imago Protocol is a system for developing seven languages of worship</em> \u2014 seven ways of responding rightly to God, seven tools in a spiritual toolkit.</div>`;
-  h+=`<div class="guide-intro">You have a primary language \u2014 your Calling \u2014 the one you are gifted for in this season. Your work is developing it until you speak it with fluency, until your worship becomes deeply yours. The other languages stay in your toolkit: you learn them, practice them seasonally, but your primary work is mastering the one you are made for.</div>`;
-
-  // ── FUNCTIONAL TUTORIAL ──
+  // ── HOW EACH TAB WORKS ──
   h+=`<div class="guide-section-label">How Each Tab Works</div>`;
   GUIDE_TABS.forEach((t,i)=>{
     h+=`<div class="guide-item" id="gtab${i}">
@@ -4799,8 +5279,25 @@ function buildGuideHTML(){
     </div>`;
   });
 
-  // ── THE SEVEN DISCIPLINES ──
-  h+=`<div class="guide-section-label">The Seven Disciplines</div>`;
+  // ── REPLAY THE TUTORIAL ──
+  h+=`<button class="guide-tutorial-btn" onclick="resetTutorial()">Replay the Tutorial</button>`;
+  h+=`<div class="guide-tutorial-note">Walks you through the Today page again, and re-shows each tab's introduction the next time you open it.</div>`;
+
+  // ── WORSHIP + THE SEVEN DISCIPLINES ──
+  h+=`<div class="guide-section-label">Worship &amp; The Seven Disciplines</div>`;
+  h+=`<div class="guide-item" id="gworship">
+    <div class="guide-item-head" onclick="toggleGuideItem('gworship')">
+      <div class="guide-item-titles">
+        <div class="guide-item-name">Worship</div>
+        <div class="guide-item-sub">The Foundation</div>
+      </div>
+      <span class="guide-item-arrow">\u25be</span>
+    </div>
+    <div class="guide-item-body">
+      <p>Worship is right response to God \u2014 embodied positioning before him, and upward-facing proclamation of his worth. <em>The Imago Protocol is a system for developing seven languages of worship</em> \u2014 seven ways of responding rightly to God, seven tools in a spiritual toolkit.</p>
+      <p>You have a primary language \u2014 your Calling \u2014 the one you are gifted for in this season. Your work is developing it until you speak it with fluency, until your worship becomes deeply yours. The other languages stay in your toolkit: you learn them, practice them seasonally, but your primary work is mastering the one you are made for.</p>
+    </div>
+  </div>`;
   RACES_DATA.forEach((r,i)=>{
     const teach=DISCIPLINE_TEACHING[r.id];
     if(!teach) return;
@@ -4979,12 +5476,6 @@ function saveBiblePosition(){
   save();
 }
 
-function closeBibleReader(){
-  saveBiblePosition();
-  document.getElementById('bibleOverlay').classList.remove('open');
-  render();
-}
-
 // Minimize via the chevron — saves position, closes, without marking complete
 function minimizeBibleReader(){
   saveBiblePosition();
@@ -5012,8 +5503,424 @@ function completeBibleReading(){
   render();
 }
 
-// Practices section removed — Read the Word is now a pinned Daily Habit.
-function renderPractices(){ /* deprecated: Bible reader is a pinned habit now */ }
+
+// ══════════════════════════════════════════
+// TUTORIAL — spotlight tour (Today) + static intros (other tabs, menu)
+// ══════════════════════════════════════════
+function tut(){
+  if(!state.tutorial) state.tutorial={today:false, tabs:{}, menu:false, rankup:false};
+  if(!state.tutorial.tabs) state.tutorial.tabs={};
+  return state.tutorial;
+}
+
+let _tourSteps=[], _tourIndex=0, _tourOnDone=null;
+
+// A step: {target:'elementId'|null, title, body}
+// A missing or hidden target degrades gracefully to a centered card with no cutout,
+// so conditional UI (an unchosen Calling, an inactive vigil) never breaks the tour.
+function startTour(steps, onDone){
+  if(!steps||steps.length===0){ if(onDone) onDone(); return; }
+  _tourSteps=steps; _tourIndex=0; _tourOnDone=onDone||null;
+  document.getElementById('tourBlocker').style.display='block';
+  showTourStep();
+}
+
+function showTourStep(){
+  const step=_tourSteps[_tourIndex];
+  const card=document.getElementById('tourCard');
+  document.getElementById('tourStepCount').textContent=`Step ${_tourIndex+1} of ${_tourSteps.length}`;
+  document.getElementById('tourTitle').textContent=step.title;
+  document.getElementById('tourBody').innerHTML=step.body;
+  document.getElementById('tourBackBtn').style.display=_tourIndex===0?'none':'block';
+  document.getElementById('tourNextBtn').textContent=_tourIndex===_tourSteps.length-1?'Done':'Next';
+  document.getElementById('tourStepCount').style.display=_tourSteps.length>1?'block':'none';
+  card.style.display='block';
+
+  const el=step.target?document.getElementById(step.target):null;
+  const visible=el && el.offsetParent!==null && el.getBoundingClientRect().height>0;
+  if(visible){
+    el.scrollIntoView({block:'center', behavior:'smooth'});
+    setTimeout(()=>positionTourStep(el), 400);
+  } else {
+    positionTourStep(null);
+  }
+}
+
+function positionTourStep(el){
+  const cutout=document.getElementById('tourCutout');
+  const card=document.getElementById('tourCard');
+  if(!el){
+    cutout.style.display='none';
+    card.style.top='50%'; card.style.left='50%'; card.style.transform='translate(-50%,-50%)';
+    return;
+  }
+  const r=el.getBoundingClientRect();
+  const pad=6;
+  cutout.style.display='block';
+  cutout.style.top=(r.top-pad)+'px';
+  cutout.style.left=(r.left-pad)+'px';
+  cutout.style.width=(r.width+pad*2)+'px';
+  cutout.style.height=(r.height+pad*2)+'px';
+  // Sit the card just clear of the target so the two read as connected; only fall back
+  // to the far end of the screen when the target is too tall to leave room beside it.
+  const cardH=card.offsetHeight;
+  const vh=window.innerHeight;
+  const mTop=14, mBottom=26, gap=16;
+  const targetCentre=r.top + r.height/2;
+  let top;
+  if(targetCentre < vh*0.5){
+    const below=r.bottom+gap;
+    top = (below + cardH <= vh - mBottom) ? below : (vh - cardH - mBottom);
+  } else {
+    const above=r.top - gap - cardH;
+    top = (above >= mTop) ? above : mTop;
+  }
+  top = Math.max(mTop, Math.min(top, vh - cardH - mBottom));
+  card.style.top=top+'px';
+  card.style.left='50%';
+  card.style.transform='translateX(-50%)';
+}
+
+function tourNext(){
+  if(_tourIndex>=_tourSteps.length-1){ endTour(); return; }
+  _tourIndex++; showTourStep();
+}
+function tourPrev(){
+  if(_tourIndex<=0) return;
+  _tourIndex--; showTourStep();
+}
+function endTour(){
+  document.getElementById('tourBlocker').style.display='none';
+  document.getElementById('tourCutout').style.display='none';
+  document.getElementById('tourCard').style.display='none';
+  const cb=_tourOnDone; _tourOnDone=null; _tourSteps=[]; _tourIndex=0;
+  if(cb) cb();
+}
+function tourIsOpen(){
+  const b=document.getElementById('tourBlocker');
+  return !!(b && b.style.display==='block');
+}
+
+// ── TODAY TAB: the live spotlight sequence ──
+const TOUR_TODAY=[
+  { target:null, title:'Welcome',
+    body:"Renewed Day is a daily rhythm of formation \u2014 habits, disciplines, and weekly vigils that shape you over time. Here's a quick walk through the Today page. It takes about a minute." },
+  { target:'headerMenuBtn', title:'The Menu',
+    body:"Everything outside your daily rhythm lives here: your account and cloud sync, sound settings, <strong>Grace</strong> (for pausing during a hard season), the Guide, and a button to replay this tutorial." },
+  { target:'covenantCard', title:'Class Covenant',
+    body:"The verse that anchors your current Class. Tap it any time to read it full-screen." },
+  { target:'rankCard', title:'Class & Rank',
+    body:"Your <strong>Class</strong> is the tier you're progressing through \u2014 Apprentice up to Consecrated. Your <strong>Rank</strong> is where you stand inside it. XP fills the bar toward your next rank. Tap <strong>Class Progress</strong> to see the whole ladder and the inscription verse for every rank." },
+  { target:'vigilJoinPrompt', title:'The Weekly Vigil',
+    body:"Each week a vigil opens \u2014 a shared, seven-day practice. You'll be asked right here whether to join. There's more on the Vigils tab." },
+  { target:'dailyHabitsBlock', title:'Daily Habits',
+    body:"The core of the app \u2014 up to 15 habits you keep each day. Each one has a <strong>difficulty</strong> (Common, Hard, or Severe) that sets its XP, and keeping it several days running builds a <strong>streak bonus</strong> on top. Tap <strong>+ Add</strong> to make your own, either a simple habit or a <strong>Routine</strong> \u2014 one habit holding up to five steps, for things like a morning or bedtime rhythm." },
+  { target:'raceHabitsSection', title:'Your Calling',
+    body:"Your <strong>Calling</strong> is the spiritual discipline you're primarily formed by \u2014 Intercessor, Scribe, Ascetic, and others. Once you choose one, its habits appear in this section, and deepening it raises the XP you earn everywhere else. You'll be invited to choose when you reach the end of your first Class." },
+  { target:'penaltiesBlock', title:'Penalties',
+    body:"The things you're turning from. Logging one honestly costs XP \u2014 that's the point. Tap <strong>+ Add</strong> to name your own." },
+  { target:null, title:"That's the Today page",
+    body:"The other tabs along the bottom \u2014 Tasks, Rites, Rewards, and Vigils \u2014 will each introduce themselves the first time you open them. For the theology underneath all of it, open the <strong>Guide</strong> from the menu." },
+];
+
+function maybeStartTodayTour(){
+  if(tut().today) return;
+  if(tourIsOpen()) return;
+  // Don't fight another overlay for the screen; we'll catch it on the next opening.
+  const verseOpen=document.getElementById('verseSplash')&&document.getElementById('verseSplash').classList.contains('open');
+  const anyTitleOpen=Array.from(document.querySelectorAll('.title-screen.open')).length>0;
+  if(verseOpen||anyTitleOpen) return;
+  startTour(TOUR_TODAY, ()=>{ tut().today=true; save(); });
+}
+
+// ── STATIC ONE-TIME INTROS: other tabs + the menu ──
+const TAB_INTROS={
+  tasks:{ title:'Tasks',
+    body:"Tasks are one-off things, separate from your daily habits. A <strong>one-time task</strong> simply waits until you do it. A <strong>timed task</strong> carries a deadline \u2014 finish it in time and you're rewarded; let it lapse and it counts against you. Use them for the things that matter this week but aren't part of your daily rhythm." },
+  rites:{ title:'Rites',
+    body:"Rites are seasonal disciplines. Each one opens during a particular stretch of the year and closes when the season ends \u2014 a fast in summer, a different practice in another season. Only what's currently open can be taken up, so when a rite appears here, it's the season for it." },
+  rewards:{ title:'Rewards',
+    body:"Faithfulness earns <strong>points</strong>, and this is where you spend them. Add whatever you'd actually want as a reward \u2014 set its cost yourself, and redeem it when you've earned it. The list is entirely yours; the app doesn't decide what's worth working toward." },
+  record:{ title:'Vigils',
+    body:"The weekly rhythm. <strong>We Who Are Being Consecrated</strong> runs constantly underneath everything \u2014 it asks one question each week: did your habits keep your word? Alongside it, a vigil rotates in each week \u2014 <strong>We Who Remember</strong>, <strong>We Who Abide</strong>, <strong>We Who Prevail</strong> \u2014 a seven-day shared practice you choose whether to join." },
+};
+
+function maybeShowTabIntro(tabName){
+  const intro=TAB_INTROS[tabName];
+  if(!intro) return;
+  if(tut().tabs[tabName]) return;
+  if(tourIsOpen()) return;
+  startTour([{target:null, title:intro.title, body:intro.body}], ()=>{
+    tut().tabs[tabName]=true; save();
+  });
+}
+
+function maybeShowMenuIntro(){
+  if(tut().menu) return;
+  if(tourIsOpen()) return;
+  startTour([{target:null, title:'The Menu',
+    body:"A few things live here:<br><br><strong>Guide &amp; The Seven Disciplines</strong> \u2014 the theology underneath the app, and a button to replay the tutorial.<br><br><strong>Account &amp; Cloud Backup</strong> \u2014 create an account and your progress syncs across your devices. Worth doing early; without it, your data lives only on this device.<br><br><strong>Sound, Haptics, Ambient Music</strong> \u2014 tune the feel of the app.<br><br><strong>Grace</strong> \u2014 for a vacation, a busy stretch, or a hard season. It pauses your habits and freezes your streaks so nothing counts against you while you rest."}], ()=>{
+    tut().menu=true; save();
+  });
+}
+
+// ── JUST-IN-TIME: fires once, after the first real rank-up ──
+function maybeShowRankUpIntro(isClassChange, onDone){
+  if(tut().rankup){ if(onDone) onDone(); return; }
+  const body = isClassChange
+    ? "You've finished a Class and begun a new one. Each Class holds several ranks, and every rank carries its own inscription verse.<br><br>Reaching a new Class is also when you're invited to choose or reconsider your <strong>Calling</strong> \u2014 the discipline that shapes your formation. Its habits will appear on the Today page, and deepening it raises the XP you earn everywhere. You'll be asked to choose next."
+    : "You've reached a new <strong>Rank</strong>. Ranks are the steps inside your current Class, and each one carries its own inscription verse \u2014 you can read them all under <strong>Class Progress</strong> on the Today page.<br><br>Keep going: finishing every rank in a Class moves you up to the next one.";
+  startTour([{target:null, title:'You Ranked Up', body}], ()=>{
+    tut().rankup=true; save();
+    if(onDone) onDone();
+  });
+}
+
+function resetTutorial(){
+  state.tutorial={today:false, tabs:{}, menu:false, rankup:false};
+  save();
+  closeGuide();
+  const panel=document.getElementById('headerMenuPanel');
+  if(panel) panel.classList.remove('open');
+  // Jump to Today so the spotlight sequence has its page to point at.
+  const todayBtn=document.querySelectorAll('.tab-btn')[0];
+  if(todayBtn) switchTab('today', todayBtn);
+  setTimeout(maybeStartTodayTour, 260);
+}
+
+
+
+// ── SCRIPTURE RECALL — session control, scoring, XP ──
+
+// Daily XP grant tiers, by verses cleared in the run (flat grants, not multipliers)
+function srXpForRun(count){
+  if(count >= 50) return 500;
+  if(count >= 20) return 300;
+  if(count >= 10) return 150;
+  if(count >= 5)  return 75;
+  if(count >= 1)  return 25;
+  return 0;
+}
+
+function srShuffledOrder(n, seed){
+  const a = Array.from({length:n}, (_,i)=>i);
+  let s = seed||Date.now();
+  const rand=()=>{ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; };
+  for(let i=n-1;i>0;i--){ const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function srAlreadyPlayedToday(){
+  return state.scripture && state.scripture.lastPlayedDate === todayStr();
+}
+
+function srStartSession(mode){
+  document.getElementById('srOverlay').classList.add('open');
+  // The verse text comes from darby.js, loaded as a sibling file. If it isn't present
+  // (e.g. the HTML opened on its own, or a failed deploy), say so instead of going blank.
+  if(!window.DARBY_BIBLE || !window.DARBY_BIBLE.length){
+    document.getElementById('srBody').innerHTML =
+      '<div class="sr-feedback sr-fb-bad" style="margin-top:30px;">The Bible text could not be loaded. Make sure darby.js is in the same folder as the app.</div>'
+      + '<button class="sr-submit" onclick="srClose()">Close</button>';
+    return;
+  }
+  const pool = srUnlockedPool();
+  srSession = {
+    mode, pool,
+    order: srShuffledOrder(pool.length, Date.now()),
+    pos: 0, correctCount: 0, misses: 0, flawless: true, current: null, playSeed: 0
+  };
+  srNextVerse();
+}
+
+function srNextVerse(){
+  if(!srSession) return;
+  if(srSession.pos >= srSession.order.length){
+    // Ran out of verses — reshuffle and keep going (endless)
+    srSession.order = srShuffledOrder(srSession.pool.length, Date.now()+srSession.pos);
+    srSession.pos = 0;
+  }
+  // Find the next verse that actually yields text + at least one blank; skip any that don't.
+  let attempts = 0;
+  let ref, text, built;
+  while(attempts < srSession.order.length){
+    ref = srSession.pool[srSession.order[srSession.pos]];
+    text = srVerseText(ref);
+    srSession.playSeed = (srSession.playSeed + 7919) & 0x7fffffff;
+    built = srMakeBlanked(text, srSession.playSeed + srSession.pos);
+    if(text && built.blanks.length > 0) break;
+    srSession.pos++;
+    attempts++;
+    if(srSession.pos >= srSession.order.length){ srSession.pos = 0; }
+  }
+  srSession.current = { ref, text, built };
+  srRenderVerse();
+}
+
+function srRenderVerse(){
+  const s = srSession; if(!s || !s.current) return;
+  const { ref, built } = s.current;
+  const blankMap = {};
+  built.blanks.forEach((b, i) => { blankMap[b.index] = i; });
+
+  let html = '';
+  built.words.forEach((w, i) => {
+    if(blankMap.hasOwnProperty(i)){
+      const bi = blankMap[i];
+      html += `<input class="sr-blank" id="srBlank${bi}" data-bi="${bi}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">`;
+    } else {
+      html += `<span class="sr-word">${w}</span>`;
+    }
+    html += ' ';
+  });
+
+  const statusLine = s.mode === 'daily'
+    ? `<span class="sr-stat">Streak ${s.correctCount}</span><span class="sr-stat">Misses ${s.misses}/${SR_DAILY_PENALTY_CAP}</span>`
+    : `<span class="sr-stat">Streak ${s.correctCount}</span><span class="sr-stat sr-stat-dim">Practice</span>`;
+
+  document.getElementById('srBody').innerHTML = `
+    <div class="sr-status">${statusLine}</div>
+    <div class="sr-ref">${srRefLabel(ref)}</div>
+    <div class="sr-verse">${html}</div>
+    <div class="sr-feedback" id="srFeedback"></div>
+    <button class="sr-submit" id="srSubmitBtn" onclick="srSubmit()">Check</button>
+  `;
+  const first = document.getElementById('srBlank0');
+  if(first) setTimeout(()=>first.focus(), 60);
+  // Enter key advances through blanks / submits
+  built.blanks.forEach((b,i)=>{
+    const el=document.getElementById('srBlank'+i);
+    if(!el) return;
+    el.addEventListener('keydown', ev=>{
+      if(ev.key==='Enter'){
+        ev.preventDefault();
+        const next=document.getElementById('srBlank'+(i+1));
+        if(next) next.focus(); else srSubmit();
+      }
+    });
+  });
+}
+
+function srSubmit(){
+  const s = srSession; if(!s || !s.current) return;
+  const btn = document.getElementById('srSubmitBtn');
+  if(btn && btn.dataset.advance === '1'){ srAdvance(); return; }
+
+  const blanks = s.current.built.blanks;
+  let allRight = true;
+  blanks.forEach((b, i) => {
+    const el = document.getElementById('srBlank' + i);
+    const typed = el ? el.value : '';
+    const ok = srCheckAnswer(b.answer, typed);
+    if(el){
+      el.classList.remove('sr-ok','sr-bad');
+      el.classList.add(ok ? 'sr-ok' : 'sr-bad');
+      el.disabled = true;
+      if(!ok) el.value = b.answer; // reveal the correct word
+    }
+    if(!ok) allRight = false;
+  });
+
+  const fb = document.getElementById('srFeedback');
+  if(allRight){
+    s.correctCount++;
+    if(typeof SFX!=='undefined' && SFX.habitCheck) SFX.habitCheck();
+    if(fb){ fb.textContent = 'Correct'; fb.className = 'sr-feedback sr-fb-ok'; }
+  } else {
+    s.flawless = false;
+    if(typeof SFX!=='undefined' && SFX.penaltyUncheck) SFX.penaltyUncheck();
+    if(s.mode === 'daily'){
+      s.misses++;
+      if(fb){ fb.textContent = `Not quite — miss ${s.misses} of ${SR_DAILY_PENALTY_CAP}`; fb.className = 'sr-feedback sr-fb-bad'; }
+    } else {
+      if(fb){ fb.textContent = 'Not quite — the answers are shown'; fb.className = 'sr-feedback sr-fb-bad'; }
+    }
+  }
+
+  // Practice-mode unlock tracking: flawless streak of correct verses
+  if(s.mode === 'practice'){
+    if(allRight){
+      state.scripture.practiceStreak = (state.scripture.practiceStreak || 0) + 1;
+      if(!state.scripture.pool2Unlocked && state.scripture.practiceStreak >= SR_UNLOCK_STREAK){
+        state.scripture.pool2Unlocked = true;
+        srSession.pool = srUnlockedPool();
+        if(fb){ fb.innerHTML = 'Correct — <strong>you’ve unlocked the deeper verse set.</strong>'; }
+      }
+    } else {
+      state.scripture.practiceStreak = 0;
+    }
+    save();
+  }
+
+  // Daily run: end immediately if misses hit the cap
+  if(s.mode === 'daily' && s.misses >= SR_DAILY_PENALTY_CAP){
+    srEndDailyRun();
+    return;
+  }
+
+  if(btn){ btn.textContent = s.mode==='daily' ? 'Next' : 'Next verse'; btn.dataset.advance = '1'; }
+}
+
+function srAdvance(){
+  const s = srSession; if(!s) return;
+  const btn = document.getElementById('srSubmitBtn');
+  if(btn){ btn.dataset.advance = '0'; }
+  s.pos++;
+  srNextVerse();
+}
+
+function srEndDailyRun(){
+  const s = srSession; if(!s) return;
+  const count = s.correctCount;
+  const xp = srXpForRun(count);
+  state.totalXP = (state.totalXP || 0) + xp;
+  state.scripture.lastPlayedDate = todayStr();
+  if(count > (state.scripture.bestStreak || 0)) state.scripture.bestStreak = count;
+  save();
+  if(typeof triggerXPPulse === 'function') triggerXPPulse();
+  document.getElementById('srBody').innerHTML = `
+    <div class="sr-end">
+      <div class="sr-end-eyebrow">Run Complete</div>
+      <div class="sr-end-count">${count}</div>
+      <div class="sr-end-label">${count === 1 ? 'verse' : 'verses'} recalled</div>
+      <div class="sr-end-xp">+${xp} XP</div>
+      <button class="sr-submit" onclick="srClose()">Done</button>
+    </div>`;
+  render();
+}
+
+function srClose(){
+  document.getElementById('srOverlay').classList.remove('open');
+  srSession = null;
+  render();
+}
+
+function srOpenDaily(){
+  if(srAlreadyPlayedToday()){ return; }
+  srStartSession('daily');
+}
+function srOpenPractice(){
+  const panel=document.getElementById('headerMenuPanel');
+  if(panel) panel.classList.remove('open');
+  srStartSession('practice');
+}
+
+// The Today card: shown unless already played today; hidden during Grace via the card's own block.
+function renderScriptureCard(){
+  const card = document.getElementById('scriptureCard');
+  if(!card) return;
+  if(srAlreadyPlayedToday()){
+    card.innerHTML = `
+      <div class="sr-card-eyebrow">Scripture Recall</div>
+      <div class="sr-card-done">Today’s run is complete. Come back tomorrow.</div>`;
+  } else {
+    card.innerHTML = `
+      <div class="sr-card-eyebrow">Scripture Recall</div>
+      <div class="sr-card-sub">Fill in the words. One run a day — go as far as you can.</div>
+      <button class="sr-card-btn" onclick="srOpenDaily()">Begin Today’s Run</button>`;
+  }
+}
+
 
 // ══════════════════════════════════════════
 // INIT
@@ -5025,6 +5932,7 @@ syncMenuState();
 showVerseSplash();
 showSamScreenIfNeeded();
 initFirebase();
+setTimeout(maybeStartTodayTour, 600);
 if(state.verseSeenDate===todayStr()) processFailedTaskQueue();
 if(state.pendingCovenant){
   const rank=getCurrentRank(state.totalXP);
